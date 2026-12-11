@@ -117,7 +117,7 @@ a{color:var(--elec-blue); text-decoration:none;}
 .btn-ghost:hover{color:var(--text); border-color:var(--elec-blue); box-shadow:0 0 16px -6px var(--elec-blue);}
 .btn-danger{background:rgba(255,77,106,.1); border-color:rgba(255,77,106,.5); color:var(--red);}
 .btn-danger:hover{box-shadow:0 0 18px -4px var(--red);}
-.btn-sm{padding:.45em 1em; font-size:.82rem; border-radius:8px;}
+.btn-sm{padding:.55em 1.1em; font-size:.85rem; border-radius:8px;}
 .btn-block{width:100%;}
 
 /* ---- Inputs ---- */
@@ -126,7 +126,7 @@ a{color:var(--elec-blue); text-decoration:none;}
 .field input, .field select, .field textarea{
   width:100%; padding:.85em 1em; border-radius:10px;
   background:var(--panel-2); border:1px solid var(--line); color:var(--text);
-  font-family:var(--sans); font-size:.95rem; outline:none;
+  font-family:var(--sans); font-size:16px; outline:none; /* 16px avoids iOS auto-zoom on focus */
   transition:border-color .2s, box-shadow .2s;
 }
 .field input:focus, .field select:focus, .field textarea:focus{
@@ -139,9 +139,11 @@ a{color:var(--elec-blue); text-decoration:none;}
 .topbar{
   position:sticky; top:0; z-index:40;
   display:flex; align-items:center; justify-content:space-between;
-  padding:.9rem 1.5rem; gap:1rem;
+  flex-wrap:wrap;
+  padding:.9rem 1.5rem; gap:.7rem 1rem;
   background:rgba(5,7,10,.78); backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
+  padding-top:calc(.9rem + env(safe-area-inset-top, 0px));
 }
 .brand{display:flex; align-items:center; gap:.6rem; font-family:var(--mono); font-size:1.35rem; font-weight:700;}
 .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--neon-green); box-shadow:0 0 12px var(--neon-green); animation:pulse 2s infinite;}
@@ -151,7 +153,7 @@ a{color:var(--elec-blue); text-decoration:none;}
   -webkit-background-clip:text; background-clip:text; color:transparent;
   letter-spacing:.06em;
 }
-.nav-right{display:flex; align-items:center; gap:.7rem;}
+.nav-right{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; justify-content:flex-end;}
 
 /* ---- Hero / boot screen ---- */
 .boot-screen{
@@ -168,13 +170,13 @@ a{color:var(--elec-blue); text-decoration:none;}
 @keyframes boot{to{width:100%;}}
 
 .hero{padding:4.5rem 1.5rem 3rem; text-align:center; max-width:880px; margin:0 auto; position:relative;}
-.hero h1{font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.15;}
+.hero h1{font-size:clamp(1.7rem, 7vw, 3.4rem); line-height:1.25; word-break:break-word;}
 .hero .tagline{color:var(--text-dim); font-size:1.05rem; max-width:620px; margin:1rem auto 2rem;}
 .hero-cta{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;}
 
 /* ---- Sections / layout ---- */
-.container{max-width:1180px; margin:0 auto; padding:0 1.5rem;}
-.section{padding:2.6rem 0;}
+.container{max-width:1180px; margin:0 auto; padding:0 1.5rem; width:100%;}
+.section{padding:2.6rem 0; overflow-x:hidden;}
 .section-title{display:flex; align-items:center; gap:.6rem; margin-bottom:1.4rem;}
 .section-title .bar{width:4px; height:1.4em; background:var(--neon-green); border-radius:3px; box-shadow:0 0 10px var(--neon-green);}
 
@@ -206,9 +208,10 @@ a{color:var(--elec-blue); text-decoration:none;}
 }
 .points-card .label{color:var(--text-dim); font-size:.85rem; letter-spacing:.04em;}
 .points-card .value{
-  font-family:var(--mono); font-size:3rem; font-weight:700; margin:.2em 0;
+  font-family:var(--mono); font-size:clamp(2.2rem, 11vw, 3rem); font-weight:700; margin:.2em 0;
   background:linear-gradient(90deg,var(--neon-green),var(--elec-blue));
   -webkit-background-clip:text; background-clip:text; color:transparent;
+  word-break:break-word;
 }
 
 /* ---- Stat grid ---- */
@@ -226,7 +229,7 @@ thead th{
 }
 tbody td{padding:.8em 1em; border-bottom:1px solid rgba(255,255,255,.04); vertical-align:middle;}
 tbody tr:hover{background:rgba(57,255,136,.035);}
-.id-chip{font-family:var(--mono); direction:ltr; font-size:.78rem; color:var(--text-dim);}
+.id-chip{font-family:var(--mono); direction:ltr; font-size:.78rem; color:var(--text-dim); word-break:break-all;}
 
 /* ---- Status badges ---- */
 .badge{font-size:.76rem; padding:.3em .8em; border-radius:20px; font-weight:700; white-space:nowrap;}
@@ -247,7 +250,7 @@ tbody tr:hover{background:rgba(57,255,136,.035);}
 .modal-close{position:absolute; top:1rem; left:1rem; background:none; border:none; color:var(--text-dim); font-size:1.3rem; cursor:pointer;}
 
 /* ---- Toasts ---- */
-.toast-stack{position:fixed; bottom:1.2rem; left:1.2rem; z-index:300; display:flex; flex-direction:column; gap:.6rem;}
+.toast-stack{position:fixed; bottom:calc(1.2rem + env(safe-area-inset-bottom, 0px)); left:1.2rem; z-index:300; display:flex; flex-direction:column; gap:.6rem; max-width:92vw;}
 .toast{
   padding:.9em 1.3em; border-radius:10px; min-width:240px; max-width:360px;
   font-size:.88rem; animation:toast-in .25s ease;
@@ -265,7 +268,7 @@ tbody tr:hover{background:rgba(57,255,136,.035);}
 
 /* ---- Utility ---- */
 .flex{display:flex;}
-.flex-between{display:flex; align-items:center; justify-content:space-between;}
+.flex-between{display:flex; align-items:center; justify-content:space-between; gap:.6rem; flex-wrap:wrap;}
 .gap{gap:.6rem;}
 .hidden{display:none !important;}
 .text-center{text-align:center;}
@@ -280,10 +283,61 @@ tbody tr:hover{background:rgba(57,255,136,.035);}
 footer{text-align:center; padding:2.5rem 1rem; color:var(--text-dim); font-size:.82rem;}
 footer .mono{display:block; margin-top:.4em; opacity:.6;}
 
+/* ==========================================================
+   Mobile & small-tablet refinements — layout only, no logic
+   changes. Goal: nothing clipped/overlapping, comfortable tap
+   targets, and every number/label clearly legible on a phone.
+   ========================================================== */
+@media (max-width:900px){
+  .profile-grid{grid-template-columns:1fr !important;}
+}
+
 @media (max-width:640px){
-  .topbar{padding:.75rem 1rem;}
-  .hero{padding:3rem 1rem 2rem;}
+  html{-webkit-text-size-adjust:100%;}
+  .topbar{padding:.75rem 1rem; gap:.6rem .7rem;}
+  .brand{font-size:1.15rem;}
+  .hero{padding:2.6rem 1rem 2rem;}
+  .hero .tagline{font-size:.95rem; padding:0 .2rem;}
+  .hero-cta{gap:.7rem;}
+  .hero-cta .btn{flex:1 1 auto; min-width:140px;}
+  .container{padding:0 1rem;}
   .section{padding:1.8rem 0;}
+  .section-title h2{font-size:1.25rem;}
+
+  .category-tabs{gap:.5rem; margin-bottom:1.2rem;}
+  .category-tab{font-size:.8rem; padding:.6em 1em;}
+
+  .services-grid{grid-template-columns:1fr; gap:.9rem;}
+  .service-card{padding:1.1rem;}
+
+  .points-card{padding:1.4rem;}
+  .stat-grid{grid-template-columns:repeat(2,1fr); gap:.7rem;}
+  .stat-card{padding:1rem;}
+  .stat-card .num{font-size:1.6rem;}
+
+  /* Tables stay horizontally scrollable (there's too much data per row
+     for a phone screen to show every column at once without scrolling),
+     but we shrink the inner min-width and raise the font slightly so
+     the scrolled content itself is still easy to read. */
+  table{min-width:600px; font-size:.86rem;}
+  thead th, tbody td{padding:.7em .8em;}
+  .table-wrap{margin:0 -1rem; border-radius:0; border-left:none; border-right:none; width:calc(100% + 2rem);}
+
+  .modal{padding:1.3rem; width:min(92vw,440px);}
+  .auth-tab{padding:.65em; font-size:.92rem;}
+
+  .toast-stack{left:.6rem; right:.6rem; bottom:.8rem; align-items:stretch; max-width:none;}
+  .toast{max-width:none; width:100%;}
+
+  .id-chip{font-size:.72rem; line-height:1.5;}
+  footer{font-size:.78rem; padding:2rem 1rem;}
+}
+
+@media (max-width:380px){
+  .hero h1{font-size:1.55rem;}
+  .nav-right{gap:.45rem;}
+  .btn-sm{padding:.5em .85em; font-size:.78rem;}
+  #nav-points-pill{font-size:.75rem; padding:.25em .6em;}
 }
 
 </style>
@@ -574,8 +628,8 @@ const CATALOG = {
       { id: "ig_2", name: "سحب حساب انستجرام", cost: 50 },
     ]
   },
-  gmail: {
-    label: "Gmail", icon: "✉️",
+  ade : {
+    label: "طلب مخصوص  (قول طلبك)", icon: "✉️",
     inputLabel: "بيانات الطلب", inputPlaceholder: "التفاصيل المطلوبة للخدمة",
     services: [] // fully populated from admin config/services → gmail
   }
