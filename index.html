@@ -181,12 +181,32 @@ a{color:var(--elec-blue); text-decoration:none;}
 .section-title .bar{width:4px; height:1.4em; background:var(--neon-green); border-radius:3px; box-shadow:0 0 10px var(--neon-green);}
 
 /* ---- Category tabs ---- */
-.category-tabs{display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:1.6rem;}
+.category-tabs{display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:1.2rem;}
 .category-tab{
-  font-family:var(--mono); direction:ltr; font-size:.85rem; padding:.55em 1.1em;
-  border-radius:9px; border:1px solid var(--line); background:var(--panel);
-  color:var(--text-dim); cursor:pointer; transition:.2s; display:flex; align-items:center; gap:.5em;
+  font-family:var(--mono); direction:ltr; font-size:.7rem; width:74px; padding:.5em .3em; line-height:1.2;
+  border-radius:10px; border:1px solid var(--line); background:var(--panel);
+  color:var(--text-dim); cursor:pointer; transition:.2s; display:flex; flex-direction:column; align-items:center; gap:.2em;
 }
+.category-tab .ic{font-size:1.05rem;}
+.pick-hint{grid-column:1/-1; text-align:center; padding:1.6rem 1rem; color:var(--text-dim); border:1px dashed var(--line); border-radius:var(--radius);}
+
+/* ---- Notification bar ---- */
+.notif-bar{margin-top:.8rem;}
+.notif-head{width:100%; display:flex; align-items:center; gap:.6rem; padding:.55rem .9rem; border-radius:12px;
+  border:1px solid var(--line); background:var(--panel); color:var(--text); font-family:var(--sans); font-size:.85rem; cursor:pointer; text-align:right;}
+.notif-head.has-new{border-color:var(--neon-green-dim); box-shadow:0 0 16px -8px var(--neon-green);}
+.notif-bell{position:relative; font-size:1.05rem;}
+.notif-count{position:absolute; top:-7px; left:-9px; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:var(--red);
+  color:#fff; font:700 .62rem/16px var(--mono); text-align:center; font-style:normal;}
+.notif-latest{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--text-dim);}
+.notif-panel{margin-top:.4rem; padding:.5rem .7rem; max-height:50vh; overflow:auto;}
+.notif-panel ul{list-style:none; margin:0; padding:0;}
+.notif-item{display:flex; justify-content:space-between; gap:.8rem; padding:.55rem .4rem; border-bottom:1px solid rgba(255,255,255,.05); font-size:.85rem; border-radius:6px;}
+.notif-item:last-child{border-bottom:none;}
+.notif-item.new{background:rgba(57,255,136,.07);}
+.notif-item .t{font-size:.7rem; color:var(--text-dim); white-space:nowrap;}
+.notif-item.success .m{color:var(--neon-green);} .notif-item.error .m{color:var(--red);} .notif-item.info .m{color:var(--elec-blue);}
+.uid-row{display:inline-flex; align-items:center; gap:.5rem; flex-wrap:wrap; justify-content:flex-end; max-width:100%;}
 .category-tab:hover{color:var(--text); border-color:var(--elec-blue);}
 .category-tab.active{color:var(--void); background:var(--neon-green); border-color:var(--neon-green); box-shadow:0 0 18px -4px var(--neon-green); font-weight:700;}
 
@@ -305,7 +325,7 @@ footer .mono{display:block; margin-top:.4em; opacity:.6;}
   .section-title h2{font-size:1.25rem;}
 
   .category-tabs{gap:.5rem; margin-bottom:1.2rem;}
-  .category-tab{font-size:.8rem; padding:.6em 1em;}
+  .category-tab{font-size:.68rem; padding:.5em .3em;}
 
   .services-grid{grid-template-columns:1fr; gap:.9rem;}
   .service-card{padding:1.1rem;}
@@ -340,6 +360,18 @@ footer .mono{display:block; margin-top:.4em; opacity:.6;}
   #nav-points-pill{font-size:.75rem; padding:.25em .6em;}
 }
 
+
+/* ---- Compact service cards (half size) ---- */
+.services-grid{grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); gap:.55rem;}
+.service-card{padding:.65rem; gap:.35rem; border-radius:10px;}
+.service-card h3{font-size:.8rem; line-height:1.35;}
+.service-card .price{font-size:.68rem; padding:.15em .55em;}
+.service-card .desc{font-size:.66rem;}
+.service-card .order-btn{font-size:.74rem; padding:.45em .6em; border-radius:7px;}
+@media (max-width:640px){
+  .services-grid{grid-template-columns:repeat(2,1fr); gap:.5rem;}
+  .service-card{padding:.6rem;}
+}
 </style>
 </head>
 <body>
@@ -366,6 +398,16 @@ footer .mono{display:block; margin-top:.4em; opacity:.6;}
       <button class="btn btn-danger btn-sm hidden" id="logout-btn">خروج</button>
     </div>
   </header>
+
+  <!-- Notification bar (logged-in customers only) -->
+  <div class="container notif-bar hidden" id="notif-bar">
+    <button class="notif-head" id="notif-toggle" type="button">
+      <span class="notif-bell">🔔<i class="notif-count hidden" id="notif-count">0</i></span>
+      <span class="notif-latest" id="notif-latest">لا توجد إشعارات</span>
+      <span>▾</span>
+    </button>
+    <div class="notif-panel glass hidden" id="notif-panel"><ul id="notif-list"></ul></div>
+  </div>
 
   <!-- Hero -->
   <section class="hero">
@@ -396,7 +438,7 @@ footer .mono{display:block; margin-top:.4em; opacity:.6;}
       </div>
       <div class="glass" style="padding:1.3rem;">
         <div class="flex-between" style="margin-bottom:.6rem;"><span class="muted">اسم المستخدم</span><span id="profile-username" class="mono"></span></div>
-        <div class="flex-between" style="margin-bottom:.6rem;"><span class="muted">المعرّف الفريد</span><span id="profile-uid" class="id-chip"></span></div>
+        <div class="flex-between" style="margin-bottom:.6rem;"><span class="muted">المعرّف الفريد</span><span class="uid-row"><span id="profile-uid" class="id-chip"></span><button class="btn btn-ghost btn-sm" id="copy-uid-btn" type="button">📋 نسخ</button></span></div>
         <div class="flex-between" style="margin-bottom:.6rem;"><span class="muted">تاريخ الإنشاء</span><span id="profile-created"></span></div>
         <div class="stat-grid" style="margin-top:1rem;">
           <div class="stat-card glass"><div class="num" id="profile-total">0</div><div class="lbl">إجمالي الطلبات</div></div>
@@ -521,13 +563,13 @@ let ordersUnsub = null;
 // ------------------------------------------------------------
 // Toasts
 // ------------------------------------------------------------
-function toast(message, type = "info") {
+function toast(message, type = "info", ms = 4200) {
   const stack = document.getElementById("toast-stack");
   const el = document.createElement("div");
   el.className = `toast ${type}`;
   el.textContent = message;
   stack.appendChild(el);
-  setTimeout(() => el.remove(), 4200);
+  setTimeout(() => el.remove(), ms);
 }
 window.xorToast = toast;
 
@@ -584,52 +626,52 @@ const CATALOG = {
     label: "WhatsApp", icon: "🟢",
     inputLabel: "رقم الواتساب", inputPlaceholder: "مثال: 201012345678",
     services: [
-      { id: "wa_1", name: "حظر رقم واتساب", cost: 50 },
-      { id: "wa_2", name: "كراش رقم واتساب", cost: 10 },
-      { id: "wa_3", name: "كراش جروب واتساب", cost: 10 },
-      { id: "wa_4", name: "سحب رقم واتساب", cost: 10 },
-      { id: "wa_5", name: "قفل تشغيل وتساب", cost: 10, editable: true },
-      { id: "wa_6", name: "رقم فيك وتساب", cost: 10, editable: true },
+      { id: "wa_1", name: "ح رقم واتساب", cost: 50 },
+      { id: "wa_2", name: "ك رقم واتساب", cost: 10 },
+      { id: "wa_3", name: "ك جروب واتساب", cost: 10 },
+      { id: "wa_4", name: "س رقم واتساب", cost: 10 },
+      { id: "wa_5", name: "ق تشغيل وتساب", cost: 10, editable: true },
+      { id: "wa_6", name: "رقم ف وتساب", cost: 10, editable: true },
     ]
   },
   telegram: {
     label: "Telegram", icon: "🔵",
     inputLabel: "رقم / بيانات تليجرام", inputPlaceholder: "رقم الهاتف أو رابط الجروب",
     services: [
-      { id: "tg_1", name: "حظر رقم تليجرام ", cost: 50 },
-      { id: "tg_2", name: "كراش رقم تليجرام", cost: 10 },
-      { id: "tg_3", name: "كراش جروب تليجرام", cost: 10 },
-      { id: "tg_4", name: "سحب رقم تليجرام", cost: 10 },
-      { id: "tg_5", name: "قفل تشغيل تلجرام", cost: 10, editable: true },
-      { id: "tg_6", name: "رقم فيك تليجرام", cost: 10, editable: true },
+      { id: "tg_1", name: "ح رقم تليجرام ", cost: 50 },
+      { id: "tg_2", name: "ك رقم تليجرام", cost: 10 },
+      { id: "tg_3", name: "ك جروب تليجرام", cost: 10 },
+      { id: "tg_4", name: "س رقم تليجرام", cost: 10 },
+      { id: "tg_5", name: "ق تشغيل تلجرام", cost: 10, editable: true },
+      { id: "tg_6", name: "رقم ف تليجرام", cost: 10, editable: true },
     ]
   },
   tiktok: {
     label: "TikTok", icon: "⚫",
     inputLabel: "رابط حساب تيك توك", inputPlaceholder: "https://tiktok.com/@...",
     services: [
-      { id: "tt_1", name: "حظر حساب تيك توك", cost: 50 },
-      { id: "tt_2", name: "سحب حساب تيك توك", cost: 50 },
+      { id: "tt_1", name: "ح حساب تيك توك", cost: 50 },
+      { id: "tt_2", name: "س حساب تيك توك", cost: 50 },
     ]
   },
   facebook: {
     label: "Facebook", icon: "🔷",
     inputLabel: "رابط حساب فيسبوك", inputPlaceholder: "https://facebook.com/...",
     services: [
-      { id: "fb_1", name: "حظر حساب فيسبوك", cost: 50 },
-      { id: "fb_2", name: "سحب حساب فيسبوك", cost: 50 },
+      { id: "fb_1", name: "ح حساب فيسبوك", cost: 50 },
+      { id: "fb_2", name: "س حساب فيسبوك", cost: 50 },
     ]
   },
   instagram: {
     label: "Instagram", icon: "🟣",
     inputLabel: "رابط حساب انستجرام", inputPlaceholder: "https://instagram.com/...",
     services: [
-      { id: "ig_1", name: "حظر حساب انستجرام", cost: 50 },
-      { id: "ig_2", name: "سحب حساب انستجرام", cost: 50 },
+      { id: "ig_1", name: "ح حساب انستجرام", cost: 50 },
+      { id: "ig_2", name: "س حساب انستجرام", cost: 50 },
     ]
   },
   ade : {
-    label: "طلب مخصوص  (قول طلبك)", icon: "✉️",
+    label: "طلب مخصوص  (قول طلبك)", short: "طلب مخصوص", icon: "✉️",
     inputLabel: "بيانات الطلب", inputPlaceholder: "التفاصيل المطلوبة للخدمة",
     services: [] // fully populated from admin config/services → gmail
   }
@@ -648,6 +690,11 @@ function effectiveCatalog() {
         s.cost = overrides[s.id].cost ?? s.cost;
       }
     });
+    // منتجات أضافها الأدمن من لوحة الإدارة (في أي قسم)
+    Object.entries(overrides)
+      .filter(([k, v]) => v && v.custom && !k.startsWith("__"))
+      .sort((a, b) => (a[1].created || 0) - (b[1].created || 0))
+      .forEach(([k, v]) => out[cat].services.push({ id: k, name: v.name, cost: v.cost }));
     if (cat === "gmail" && overrides.__list) {
       out[cat].services = overrides.__list;
     }
@@ -665,7 +712,7 @@ function listenConfig() {
 // ------------------------------------------------------------
 // Category tabs + service rendering
 // ------------------------------------------------------------
-let activeCategory = "whatsapp";
+let activeCategory = null; // العميل يختار القسم أول ما يفتح الموقع
 
 function renderCategoryTabs() {
   const tabs = document.getElementById("category-tabs");
@@ -674,7 +721,7 @@ function renderCategoryTabs() {
   Object.keys(cat).forEach(key => {
     const btn = document.createElement("button");
     btn.className = "category-tab" + (key === activeCategory ? " active" : "");
-    btn.innerHTML = `<span>${cat[key].icon}</span><span>${cat[key].label}</span>`;
+    btn.innerHTML = `<span class="ic">${cat[key].icon}</span><span>${cat[key].short || cat[key].label}</span>`;
     btn.onclick = () => { activeCategory = key; renderCategoryTabs(); renderServiceSection(); };
     tabs.appendChild(btn);
   });
@@ -684,6 +731,10 @@ function renderServiceSection() {
   renderCategoryTabs();
   const grid = document.getElementById("services-grid");
   grid.innerHTML = "";
+  if (!activeCategory) {
+    grid.innerHTML = `<div class="pick-hint">👆 اختار القسم اللي محتاجه عشان تشوف الخدمات</div>`;
+    return;
+  }
   const cat = effectiveCatalog()[activeCategory];
   if (!cat.services.length) {
     grid.innerHTML = `<p class="muted">لا توجد خدمات متاحة حالياً في هذا القسم.</p>`;
@@ -927,17 +978,34 @@ onAuthStateChanged(auth, (user) => {
   document.getElementById("nav-topup-btn").classList.toggle("hidden", !user);
   document.getElementById("logout-btn").classList.toggle("hidden", !user);
   document.getElementById("profile-section").classList.toggle("hidden", !user);
+  document.getElementById("notif-bar").classList.toggle("hidden", !user);
+
+  adminNotes = []; orderNotes = []; toasted = new Set(); panelOpen = false;
+  document.getElementById("notif-panel").classList.add("hidden");
 
   if (!user) { currentProfile = null; return; }
 
   profileUnsub = onSnapshot(doc(db, "users", user.uid), snap => {
     currentProfile = snap.data();
+    // حساب ملغي من الأدمن → خروج فوري
+    if (currentProfile?.disabled) {
+      toast("تم إلغاء حسابك من الإدارة. لو عايز تكمل لازم تعمل حساب جديد.", "error", 9000);
+      signOut(auth);
+      return;
+    }
+    adminNotes = currentProfile?.notifications || [];
     renderProfile();
+    renderNotifs();
   });
 
   ordersUnsub = onSnapshot(
     query(collection(db, "orders"), where("uid", "==", user.uid), orderBy("createdAt", "desc")),
-    snap => renderOrders(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+    snap => {
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderOrders(list);
+      orderNotes = list;
+      renderNotifs();
+    }
   );
 });
 
@@ -986,6 +1054,94 @@ function renderOrders(orders) {
     body.appendChild(tr);
   });
 }
+
+// ------------------------------------------------------------
+// نسخ المعرّف (ID)
+// ------------------------------------------------------------
+document.getElementById("copy-uid-btn").onclick = async () => {
+  const uid = currentUser?.uid;
+  if (!uid) return;
+  try { await navigator.clipboard.writeText(uid); }
+  catch (e) {
+    const t = document.createElement("textarea");
+    t.value = uid; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    t.remove();
+  }
+  toast("تم نسخ المعرّف 📋", "success");
+};
+
+// ------------------------------------------------------------
+// شريط الإشعارات
+//  • حالة الطلب (تم / قيد التنفيذ / مرفوض) تتحسب من طلبات العميل نفسها
+//  • رسائل الأدمن بتتخزن في users/{uid}.notifications
+// ------------------------------------------------------------
+let adminNotes = [], orderNotes = [], toasted = new Set(), panelOpen = false, panelSeen = 0;
+const ORDER_NOTE = {
+  completed:  ["success", "✅ تم تنفيذ طلبك"],
+  processing: ["info",    "⏳ طلبك قيد التنفيذ"],
+  rejected:   ["error",   "❌ تم رفض طلبك"],
+};
+const tsMs = t => !t ? Date.now() : (t.toMillis ? t.toMillis() : Number(t));
+const seenKey = () => "xor_notif_seen_" + (currentUser?.uid || "");
+function getSeen() {
+  try {
+    const v = localStorage.getItem(seenKey());
+    if (v) return Number(v);
+    localStorage.setItem(seenKey(), String(Date.now()));
+  } catch (e) {}
+  return Date.now();
+}
+function setSeen(v) { try { localStorage.setItem(seenKey(), String(v)); } catch (e) {} }
+
+function allNotes() {
+  const fromOrders = orderNotes.filter(o => ORDER_NOTE[o.status]).map(o => ({
+    id: `o_${o.id}_${o.status}`, type: ORDER_NOTE[o.status][0],
+    text: `${ORDER_NOTE[o.status][1]}: ${o.serviceName}`, ts: tsMs(o.updatedAt || o.createdAt),
+  }));
+  return [...fromOrders, ...adminNotes].sort((a, b) => b.ts - a.ts).slice(0, 30);
+}
+
+function renderNotifs() {
+  if (!currentUser) return;
+  const notes = allNotes();
+  const seen = panelOpen ? panelSeen : getSeen();
+  const unread = notes.filter(n => n.ts > seen);
+
+  const head = document.getElementById("notif-toggle");
+  const cnt = document.getElementById("notif-count");
+  cnt.textContent = unread.length;
+  cnt.classList.toggle("hidden", !unread.length || panelOpen);
+  head.classList.toggle("has-new", unread.length > 0 && !panelOpen);
+  document.getElementById("notif-latest").textContent = notes[0]?.text || "لا توجد إشعارات";
+
+  const list = document.getElementById("notif-list");
+  list.innerHTML = notes.length ? "" : `<li class="muted" style="padding:.6rem">لا توجد إشعارات بعد</li>`;
+  notes.forEach(n => {
+    const li = document.createElement("li");
+    li.className = `notif-item ${n.type || "info"}` + (n.ts > seen ? " new" : "");
+    const m = document.createElement("span"); m.className = "m"; m.textContent = n.text;
+    const t = document.createElement("span"); t.className = "t";
+    t.textContent = new Date(n.ts).toLocaleString("ar-EG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    li.append(m, t);
+    list.appendChild(li);
+  });
+
+  if (panelOpen) { setSeen(Date.now()); return; }
+  const fresh = unread.filter(n => !toasted.has(n.id));
+  fresh.forEach(n => toasted.add(n.id));
+  if (fresh.length > 2) toast(`🔔 عندك ${fresh.length} إشعارات جديدة`, "info");
+  else fresh.forEach(n => toast(n.text, n.type || "info"));
+}
+
+document.getElementById("notif-toggle").onclick = () => {
+  const panel = document.getElementById("notif-panel");
+  const opening = panel.classList.contains("hidden");
+  if (opening) { panelSeen = getSeen(); setSeen(Date.now()); }
+  panelOpen = opening;
+  panel.classList.toggle("hidden", !opening);
+  renderNotifs();
+};
 
 // ------------------------------------------------------------
 // Init
