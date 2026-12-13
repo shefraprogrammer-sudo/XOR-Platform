@@ -3,9 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>XØR — منصة الخدمات الرقمية</title>
+<title>XØR — زوّد متابعينك ولايكاتك على كل المنصات</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XØR">
+<meta property="og:title" content="XØR — زوّد متابعينك ولايكاتك على كل المنصات">
+<meta property="og:description" content="متابعين، لايكات، مشاهدات، حفظ، مشاركات وريتش على تيك توك وانستجرام وفيسبوك ويوتيوب وتليجرام وواتساب + فك حظر رقم واتساب.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XØR — زوّد متابعينك ولايكاتك على كل المنصات">
+<meta name="twitter:description" content="متابعين، لايكات، مشاهدات، حفظ، مشاركات وريتش على تيك توك وانستجرام وفيسبوك ويوتيوب وتليجرام وواتساب + فك حظر رقم واتساب.">
+<meta name="twitter:image" content="og.png">
 <meta name="description" content="XØR — منصة خدمات رقمية احترافية: واتساب، تليجرام، تيك توك، فيسبوك، انستجرام وجيميل. نظام نقاط وطلبات آمن بالكامل.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322d3ee%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%238b5cf6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff2d6f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23070816%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%206%2054%2019v26L32%2058%2010%2045V19z%22/%3E%3Cpath%20d%3D%22M23%2024l18%2016M41%2024%2023%2040%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="theme-color" content="#070816">
 <style>
 /* ==========================================================
    XØR — Design tokens
@@ -16,17 +29,17 @@
    IDs / points — the "terminal" layer of the interface.
    ========================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;800&display=swap');
 
 :root{
-  --void:        #05070a;
-  --panel:       #0a0f14;
-  --panel-2:     #0d1420;
-  --line:        rgba(57, 255, 136, 0.18);
-  --neon-green:  #39ff88;
-  --neon-green-dim: #1fae5e;
+  --void:        #070816;
+  --panel:       #0e1024;
+  --panel-2:     #141733;
+  --line:        rgba(34, 211, 238, 0.18);
+  --neon-green:  #22d3ee;
+  --neon-green-dim: #0ea5c6;
   --elec-blue:   #3ec1ff;
-  --purple:      #a872ff;
+  --purple:      #8b5cf6;
   --red:         #ff4d6a;
   --amber:       #ffb84d;
   --text:        #e8f3ee;
@@ -57,8 +70,8 @@ body{
 .grid-overlay{
   position:fixed; inset:0; z-index:0; pointer-events:none;
   background-image:
-    linear-gradient(rgba(57,255,136,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(57,255,136,.045) 1px, transparent 1px);
+    linear-gradient(rgba(34,211,238,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,211,238,.045) 1px, transparent 1px);
   background-size:38px 38px;
   mask-image:radial-gradient(ellipse at 50% 0%, rgba(0,0,0,.9), transparent 70%);
 }
@@ -104,11 +117,11 @@ a{color:var(--elec-blue); text-decoration:none;}
 .btn{
   font-family:var(--sans); font-weight:700; font-size:.95rem;
   padding:.8em 1.6em; border-radius:10px; border:1px solid var(--neon-green-dim);
-  background:rgba(57,255,136,.08); color:var(--neon-green);
+  background:rgba(34,211,238,.08); color:var(--neon-green);
   cursor:pointer; transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
   display:inline-flex; align-items:center; gap:.5em; justify-content:center;
 }
-.btn:hover{background:rgba(57,255,136,.18); box-shadow:0 0 22px -4px var(--neon-green); transform:translateY(-1px);}
+.btn:hover{background:rgba(34,211,238,.18); box-shadow:0 0 22px -4px var(--neon-green); transform:translateY(-1px);}
 .btn:active{transform:translateY(0);}
 .btn:disabled{opacity:.5; cursor:not-allowed; transform:none; box-shadow:none;}
 .btn-primary{background:var(--neon-green); color:#03140a; border-color:var(--neon-green);}
@@ -130,7 +143,7 @@ a{color:var(--elec-blue); text-decoration:none;}
   transition:border-color .2s, box-shadow .2s;
 }
 .field input:focus, .field select:focus, .field textarea:focus{
-  border-color:var(--neon-green); box-shadow:0 0 0 3px rgba(57,255,136,.12);
+  border-color:var(--neon-green); box-shadow:0 0 0 3px rgba(34,211,238,.12);
 }
 .field .hint{font-size:.78rem; color:var(--text-dim); margin-top:.3em;}
 .field .err{font-size:.78rem; color:var(--red); margin-top:.3em; min-height:1em;}
@@ -203,7 +216,7 @@ a{color:var(--elec-blue); text-decoration:none;}
 .notif-panel ul{list-style:none; margin:0; padding:0;}
 .notif-item{display:flex; justify-content:space-between; gap:.8rem; padding:.55rem .4rem; border-bottom:1px solid rgba(255,255,255,.05); font-size:.85rem; border-radius:6px;}
 .notif-item:last-child{border-bottom:none;}
-.notif-item.new{background:rgba(57,255,136,.07);}
+.notif-item.new{background:rgba(34,211,238,.07);}
 .notif-item .t{font-size:.7rem; color:var(--text-dim); white-space:nowrap;}
 .notif-item.success .m{color:var(--neon-green);} .notif-item.error .m{color:var(--red);} .notif-item.info .m{color:var(--elec-blue);}
 .uid-row{display:inline-flex; align-items:center; gap:.5rem; flex-wrap:wrap; justify-content:flex-end; max-width:100%;}
@@ -248,14 +261,14 @@ thead th{
   font-weight:600; border-bottom:1px solid var(--line); white-space:nowrap;
 }
 tbody td{padding:.8em 1em; border-bottom:1px solid rgba(255,255,255,.04); vertical-align:middle;}
-tbody tr:hover{background:rgba(57,255,136,.035);}
+tbody tr:hover{background:rgba(34,211,238,.035);}
 .id-chip{font-family:var(--mono); direction:ltr; font-size:.78rem; color:var(--text-dim); word-break:break-all;}
 
 /* ---- Status badges ---- */
 .badge{font-size:.76rem; padding:.3em .8em; border-radius:20px; font-weight:700; white-space:nowrap;}
 .badge-pending{background:rgba(255,184,77,.12); color:var(--amber); border:1px solid rgba(255,184,77,.4);}
 .badge-processing{background:rgba(62,193,255,.12); color:var(--elec-blue); border:1px solid rgba(62,193,255,.4);}
-.badge-completed{background:rgba(57,255,136,.12); color:var(--neon-green); border:1px solid rgba(57,255,136,.4);}
+.badge-completed{background:rgba(34,211,238,.12); color:var(--neon-green); border:1px solid rgba(34,211,238,.4);}
 .badge-rejected{background:rgba(255,77,106,.12); color:var(--red); border:1px solid rgba(255,77,106,.4);}
 
 /* ---- Modal ---- */
@@ -384,28 +397,111 @@ footer .mono{display:block; margin-top:.4em; opacity:.6;}
 .chat-head button{background:none; border:none; color:var(--text-dim); font-size:1.3rem; cursor:pointer;}
 .chat-msgs{flex:1; overflow-y:auto; padding:.7rem; display:flex; flex-direction:column; gap:.4rem;}
 .cm{max-width:82%; padding:.4rem .7rem; border-radius:12px; font-size:.82rem; line-height:1.5; word-break:break-word; white-space:pre-wrap;}
-.cm.me{align-self:flex-start; background:rgba(57,255,136,.14);}
+.cm.me{align-self:flex-start; background:rgba(34,211,238,.14);}
 .cm.admin{align-self:flex-end; background:var(--panel-2, #11161d); border:1px solid var(--line);}
 .chat-form{display:flex; gap:.4rem; padding:.55rem; border-top:1px solid var(--line);}
 .chat-form input{flex:1; min-width:0; padding:.55em .7em; border-radius:8px; background:var(--panel-2, #11161d); border:1px solid var(--line); color:var(--text); font-size:16px; outline:none;}
+
+/* ================= New look ================= */
+body{background:radial-gradient(1200px 600px at 85% -10%, rgba(139,92,246,.28), transparent 60%), radial-gradient(900px 500px at -10% 10%, rgba(34,211,238,.18), transparent 60%), var(--void);}
+.grad{background:linear-gradient(90deg,#22d3ee,#8b5cf6 55%,#ff2d6f); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero h1{font-size:clamp(1.9rem,6vw,3.2rem); font-weight:800; line-height:1.25;}
+.hero .tagline{max-width:640px; margin-inline:auto;}
+.btn-primary{background:linear-gradient(135deg,#22d3ee,#8b5cf6) !important; color:#fff !important; border:none !important; box-shadow:0 8px 24px -10px rgba(139,92,246,.9);}
+.btn-primary:hover{filter:brightness(1.1); transform:translateY(-1px);}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02)) !important; border:1px solid rgba(255,255,255,.09) !important; backdrop-filter:blur(14px);}
+.category-tab{background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.1); border-radius:14px;}
+.category-tab:hover{border-color:var(--b,#22d3ee); color:#fff;}
+.category-tab.active{background:linear-gradient(160deg, color-mix(in srgb, var(--b,#22d3ee) 35%, transparent), rgba(255,255,255,.03)); border-color:var(--b,#22d3ee); color:#fff; box-shadow:0 0 22px -8px var(--b,#22d3ee);}
+.service-card{position:relative; overflow:hidden; border-radius:14px; transition:.25s;}
+.service-card::before{content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--b,#22d3ee);}
+.service-card:hover{transform:translateY(-3px); box-shadow:0 14px 34px -16px var(--b,#22d3ee);}
+.sc-top{display:flex; justify-content:space-between; align-items:center;}
+.sc-ic{width:28px; height:28px; border-radius:9px; display:grid; place-items:center; font-size:.95rem; background:color-mix(in srgb, var(--b,#22d3ee) 22%, transparent);}
+.service-card .price{background:rgba(255,255,255,.07); color:#fff; border-radius:999px;}
+.service-card .order-btn{background:var(--b,#22d3ee) !important; color:#fff !important; box-shadow:none;}
+.section-title h2{font-weight:800;}
+
+/* ================= NEON ================= */
+.grid-overlay{display:none;}
+.app-shell{position:relative; z-index:1;}
+.bg-fx{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
+.orb{position:absolute; width:52vmax; height:52vmax; border-radius:50%; filter:blur(90px); opacity:.42; will-change:transform;}
+.o1{background:#22d3ee; top:-18vmax; left:-14vmax; animation:fl1 19s ease-in-out infinite alternate;}
+.o2{background:#8b5cf6; top:10vmax; right:-20vmax; animation:fl2 23s ease-in-out infinite alternate;}
+.o3{background:#ff2d6f; bottom:-26vmax; left:18vw; opacity:.3; animation:fl3 27s ease-in-out infinite alternate;}
+@keyframes fl1{to{transform:translate(18vmax,12vmax) scale(1.2);}}
+@keyframes fl2{to{transform:translate(-16vmax,18vmax) scale(.85);}}
+@keyframes fl3{to{transform:translate(14vmax,-14vmax) scale(1.15);}}
+.gridfloor{position:absolute; left:-60%; right:-60%; bottom:-8%; height:52%;
+  background:linear-gradient(rgba(34,211,238,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,.35) 1px, transparent 1px);
+  background-size:64px 64px; transform:perspective(420px) rotateX(64deg); animation:gm 5s linear infinite;
+  -webkit-mask-image:linear-gradient(transparent, #000 75%); mask-image:linear-gradient(transparent, #000 75%); opacity:.55;}
+@keyframes gm{to{background-position:0 64px;}}
+@media (prefers-reduced-motion:reduce){.orb,.gridfloor{animation:none;}}
+
+.wordmark{font-family:'Orbitron','Cairo',sans-serif !important; font-weight:800; letter-spacing:.12em; direction:ltr;
+  background:linear-gradient(90deg,#22d3ee,#8b5cf6 55%,#ff2d6f); -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 8px rgba(139,92,246,.8));}
+.logo-svg{width:30px; height:30px; filter:drop-shadow(0 0 5px #22d3ee) drop-shadow(0 0 12px #8b5cf6); flex:none;}
+.logo-svg.big{width:92px; height:92px;} .logo-svg.huge{width:96px; height:96px; animation:lp 3.2s ease-in-out infinite;}
+@keyframes lp{50%{filter:drop-shadow(0 0 9px #22d3ee) drop-shadow(0 0 24px #ff2d6f);}}
+.hero-logo{display:flex; justify-content:center; margin-bottom:.8rem;}
+.boot-screen{background:radial-gradient(600px 400px at 50% 40%, rgba(139,92,246,.35), #070816);}
+.boot-logo.wordmark{font-size:2.4rem;}
+.boot-bar > div{background:linear-gradient(90deg,#22d3ee,#8b5cf6,#ff2d6f); box-shadow:0 0 14px #8b5cf6;}
+.brand-text{font-size:1.25rem;}
+
+.topbar{border-bottom:1px solid transparent !important; background:rgba(7,8,22,.72) !important; backdrop-filter:blur(14px); position:sticky;}
+.topbar::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:linear-gradient(90deg,transparent,#22d3ee,#8b5cf6,#ff2d6f,transparent); box-shadow:0 0 12px #8b5cf6;}
+.hero h1{text-shadow:0 0 28px rgba(139,92,246,.55);}
+.hero h1 .grad{filter:drop-shadow(0 0 14px rgba(34,211,238,.7));}
+.section-title .bar{background:linear-gradient(#22d3ee,#ff2d6f) !important; box-shadow:0 0 14px #22d3ee;}
+.section-title h2{text-shadow:0 0 16px rgba(34,211,238,.6);}
+
+.btn-primary{box-shadow:0 0 0 1px rgba(255,255,255,.18) inset, 0 0 22px rgba(34,211,238,.55), 0 0 38px -4px rgba(139,92,246,.7) !important; text-shadow:0 0 8px rgba(255,255,255,.5);}
+.btn-ghost{border:1px solid rgba(34,211,238,.5) !important; box-shadow:0 0 14px -4px rgba(34,211,238,.6); color:#dffaff;}
+.btn-ghost:hover{box-shadow:0 0 22px rgba(34,211,238,.7); border-color:#22d3ee !important;}
+.glass{border:1px solid rgba(34,211,238,.28) !important; box-shadow:0 0 0 1px rgba(139,92,246,.12), 0 0 26px -10px rgba(34,211,238,.55), inset 0 0 24px -16px rgba(139,92,246,.6);}
+.glow-border{box-shadow:0 0 30px -6px rgba(139,92,246,.8), 0 0 60px -20px rgba(34,211,238,.6) !important;}
+input:focus, textarea:focus{border-color:#22d3ee !important; box-shadow:0 0 0 3px rgba(34,211,238,.18), 0 0 18px rgba(34,211,238,.45) !important; outline:none;}
+
+.category-tab{border-color:color-mix(in srgb, var(--b,#22d3ee) 45%, transparent) !important; box-shadow:0 0 14px -6px var(--b,#22d3ee);}
+.category-tab .ic{filter:drop-shadow(0 0 6px var(--b,#22d3ee));}
+.category-tab.active{box-shadow:0 0 0 1px var(--b), 0 0 26px -2px var(--b), inset 0 0 18px -8px var(--b) !important; text-shadow:0 0 10px var(--b);}
+.service-card{border-color:color-mix(in srgb, var(--b,#22d3ee) 50%, transparent) !important; box-shadow:0 0 0 1px color-mix(in srgb, var(--b,#22d3ee) 20%, transparent), 0 0 22px -10px var(--b,#22d3ee) !important;}
+.service-card::before{box-shadow:0 0 14px 1px var(--b,#22d3ee);}
+.service-card:hover{box-shadow:0 0 0 1px var(--b), 0 0 34px -6px var(--b) !important;}
+.service-card h3{text-shadow:0 0 10px color-mix(in srgb, var(--b,#22d3ee) 60%, transparent);}
+.service-card .price{border:1px solid color-mix(in srgb, var(--b,#22d3ee) 70%, transparent); box-shadow:0 0 12px -3px var(--b,#22d3ee);}
+.service-card .price small{opacity:.7; font-size:.8em;}
+.service-card .order-btn{box-shadow:0 0 18px -2px var(--b,#22d3ee) !important;}
+.sc-ic{box-shadow:0 0 14px -2px var(--b,#22d3ee);}
+.notif-head, .chat-fab{box-shadow:0 0 18px -6px #22d3ee;}
+.chat-fab{border-color:#22d3ee; box-shadow:0 0 22px -2px #22d3ee, 0 0 36px -6px #8b5cf6;}
+.id-chip{text-shadow:0 0 8px rgba(34,211,238,.6);}
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="xg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ff2d6f"/></linearGradient>
+<symbol id="xor-logo" viewBox="0 0 64 64"><g fill="none" stroke="url(#xg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4 56 18v28L32 60 8 46V18z"/><path d="M22 23l20 18M42 23 22 41"/></g><circle cx="32" cy="32" r="3.6" fill="#fff"/></symbol>
+</defs></svg>
 <!-- Boot screen -->
 <div class="boot-screen" id="boot-screen">
-  <div class="boot-logo"><span>X</span>ØR</div>
-  <div class="boot-line">// initializing secure session...</div>
+  <svg class="logo-svg big" viewBox="0 0 64 64"><use href="#xor-logo"/></svg><div class="boot-logo wordmark">XØR</div>
+  <div class="boot-line">جاري التحميل...</div>
   <div class="boot-bar"><div></div></div>
 </div>
 
-<canvas id="matrix-rain"></canvas>
+<div class="bg-fx" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="gridfloor"></i></div>
 <div class="grid-overlay"></div>
 
 <div class="app-shell">
   <!-- Top navigation -->
   <header class="topbar">
-    <div class="brand"><span class="dot"></span><span class="brand-text mono">XØR</span></div>
+    <div class="brand"><svg class="logo-svg" viewBox="0 0 64 64"><use href="#xor-logo"/></svg><span class="brand-text wordmark">XØR</span></div>
     <div class="nav-right">
       <span class="id-chip hidden" id="nav-points-pill" style="border:1px solid var(--neon-green-dim); padding:.3em .8em; border-radius:20px; color:var(--neon-green);"></span>
       <button class="btn btn-primary btn-sm hidden" id="nav-topup-btn">⚡ شحن نقاط</button>
@@ -427,8 +523,9 @@ footer .mono{display:block; margin-top:.4em; opacity:.6;}
 
   <!-- Hero -->
   <section class="hero">
-    <h1>منصة <span style="color:var(--neon-green)">XØR</span> للخدمات الرقمية</h1>
-    <p class="tagline">نظام نقاط وطلبات آمن بالكامل — واتساب، تليجرام، تيك توك، فيسبوك، انستجرام وجيميل، كل ذلك من مكان واحد.</p>
+    <div class="hero-logo"><svg class="logo-svg huge" viewBox="0 0 64 64"><use href="#xor-logo"/></svg></div>
+    <h1>منصة <span class="grad">XØR</span> لتنمية حساباتك</h1>
+    <p class="tagline">زوّد المتابعين واللايكات والمشاركات والحفظ والريتش على تيك توك وانستجرام وفيسبوك ويوتيوب وتليجرام وواتساب، وفك حظر رقمك — بنظام نقاط آمن من مكان واحد.</p>
     <div class="hero-cta">
       <button class="btn btn-primary" onclick="document.getElementById('services-section').scrollIntoView({behavior:'smooth'})">تصفح الخدمات</button>
       <button class="btn btn-ghost" id="hero-login-btn" onclick="document.getElementById('nav-login-btn').click()">إنشاء حساب</button>
@@ -489,6 +586,11 @@ footer .mono{display:block; margin-top:.4em; opacity:.6;}
     <button class="modal-close" id="order-modal-close">×</button>
     <h2 id="order-modal-title">اسم الخدمة</h2>
     <p class="muted">التكلفة: <span class="mono" id="order-modal-cost" style="color:var(--neon-green)"></span> نقطة</p>
+    <div class="field hidden" id="order-qty-field">
+      <label id="order-qty-label">الكمية</label>
+      <input type="number" id="order-qty" class="mono" inputmode="numeric" step="1">
+      <div class="muted" id="order-qty-hint" style="font-size:.76rem; margin-top:.3rem;"></div>
+    </div>
     <div class="field">
       <label id="order-input-label">البيانات المطلوبة</label>
       <input type="text" id="order-input" class="mono">
@@ -610,98 +712,73 @@ window.addEventListener("load", () => {
 });
 
 // ------------------------------------------------------------
-// Matrix rain background (lightweight canvas effect)
-// ------------------------------------------------------------
-(function matrixRain() {
-  const canvas = document.getElementById("matrix-rain");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  let w, h, cols, drops;
-  const glyphs = "01ｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜ$#@%&*ABCDEF".split("");
-
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-    cols = Math.floor(w / 18);
-    drops = new Array(cols).fill(0);
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  function draw() {
-    ctx.fillStyle = "rgba(5,7,10,0.08)";
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#39ff88";
-    ctx.font = "15px monospace";
-    for (let i = 0; i < drops.length; i++) {
-      const text = glyphs[Math.floor(Math.random() * glyphs.length)];
-      ctx.fillText(text, i * 18, drops[i] * 18);
-      if (drops[i] * 18 > h && Math.random() > 0.975) drops[i] = 0;
-      drops[i]++;
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-// ------------------------------------------------------------
 // Service catalogue (static part — names mirror admin-editable config)
 // Custom Service 5-8 names are overridden live from Firestore config/services
 // ------------------------------------------------------------
 const CATALOG = {
-  whatsapp: {
-    label: "WhatsApp", icon: "🟢",
-    inputLabel: "رقم الواتساب", inputPlaceholder: "مثال: 201012345678",
+  whatsapp: { label: "WhatsApp", short: "WhatsApp", icon: "🟢", color: "#25d366", inputLabel: "رابط القناة أو الجروب", inputPlaceholder: "https://whatsapp.com/channel/...",
     services: [
-      { id: "wa_1", name: "ح رقم واتساب", cost: 50 },
-      { id: "wa_2", name: "ك رقم واتساب", cost: 10 },
-      { id: "wa_3", name: "ك جروب واتساب", cost: 10 },
-      { id: "wa_4", name: "س رقم واتساب", cost: 10 },
-      { id: "wa_5", name: "ق تشغيل وتساب", cost: 10, editable: true },
-      { id: "wa_6", name: "رقم ف وتساب", cost: 10, editable: true },
-    ]
-  },
-  telegram: {
-    label: "Telegram", icon: "🔵",
-    inputLabel: "رقم / بيانات تليجرام", inputPlaceholder: "رقم الهاتف أو رابط الجروب",
+      { id: "wa_unban", name: "🔓 فك حظر رقم واتساب", cost: 60, t: "phone" },
+      { id: "wa_chf", name: "متابعين قناة واتساب", cost: 45, t: "link", q: true, min: 100, u: "متابع" },
+      { id: "wa_chr", name: "ردود فعل قناة واتساب", cost: 12, t: "link", q: true, min: 100, u: "رد فعل" },
+      { id: "wa_chv", name: "مشاهدات رسائل القناة", cost: 1, t: "link", q: true, min: 1000, u: "مشاهدة" },
+      { id: "wa_grp", name: "أعضاء جروب واتساب", cost: 80, t: "link", q: true, min: 100, u: "عضو" },
+    ] },
+  telegram: { label: "Telegram", short: "Telegram", icon: "✈️", color: "#29a9eb", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
     services: [
-      { id: "tg_1", name: "ح رقم تليجرام ", cost: 50 },
-      { id: "tg_2", name: "ك رقم تليجرام", cost: 10 },
-      { id: "tg_3", name: "ك جروب تليجرام", cost: 10 },
-      { id: "tg_4", name: "س رقم تليجرام", cost: 10 },
-      { id: "tg_5", name: "ق تشغيل تلجرام", cost: 10, editable: true },
-      { id: "tg_6", name: "رقم ف تليجرام", cost: 10, editable: true },
-    ]
-  },
-  tiktok: {
-    label: "TikTok", icon: "⚫",
-    inputLabel: "رابط حساب تيك توك", inputPlaceholder: "https://tiktok.com/@...",
+      { id: "tg_m", name: "أعضاء قناة تليجرام", cost: 40, t: "link", q: true, min: 100, u: "عضو" },
+      { id: "tg_v", name: "مشاهدات منشورات", cost: 1, t: "link", q: true, min: 1000, u: "مشاهدة" },
+      { id: "tg_r", name: "ردود فعل", cost: 10, t: "link", q: true, min: 100, u: "رد فعل" },
+      { id: "tg_g", name: "أعضاء جروب تليجرام", cost: 45, t: "link", q: true, min: 100, u: "عضو" },
+    ] },
+  tiktok: { label: "TikTok", short: "TikTok", icon: "🎵", color: "#ff2d6f", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
     services: [
-      { id: "tt_1", name: "ح حساب تيك توك", cost: 50 },
-      { id: "tt_2", name: "س حساب تيك توك", cost: 50 },
-    ]
-  },
-  facebook: {
-    label: "Facebook", icon: "🔷",
-    inputLabel: "رابط حساب فيسبوك", inputPlaceholder: "https://facebook.com/...",
+      { id: "tt_f", name: "متابعين تيك توك", cost: 40, t: "link", q: true, min: 100, u: "متابع" },
+      { id: "tt_l", name: "لايكات", cost: 15, t: "link", q: true, min: 100, u: "لايك" },
+      { id: "tt_v", name: "مشاهدات", cost: 1, t: "link", q: true, min: 1000, u: "مشاهدة" },
+      { id: "tt_s", name: "حفظ (Saves)", cost: 15, t: "link", q: true, min: 100, u: "حفظ" },
+      { id: "tt_sh", name: "مشاركات", cost: 20, t: "link", q: true, min: 100, u: "مشاركة" },
+      { id: "tt_r", name: "ريتش ووصول", cost: 3, t: "link", q: true, min: 1000, u: "ريتش" },
+      { id: "tt_c", name: "تعليقات", cost: 250, t: "link", q: true, min: 10, u: "تعليق" },
+    ] },
+  instagram: { label: "Instagram", short: "Instagram", icon: "📸", color: "#c13584", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
     services: [
-      { id: "fb_1", name: "ح حساب فيسبوك", cost: 50 },
-      { id: "fb_2", name: "س حساب فيسبوك", cost: 50 },
-    ]
-  },
-  instagram: {
-    label: "Instagram", icon: "🟣",
-    inputLabel: "رابط حساب انستجرام", inputPlaceholder: "https://instagram.com/...",
+      { id: "ig_f", name: "متابعين انستجرام", cost: 45, t: "link", q: true, min: 100, u: "متابع" },
+      { id: "ig_l", name: "لايكات", cost: 15, t: "link", q: true, min: 100, u: "لايك" },
+      { id: "ig_v", name: "مشاهدات ريلز", cost: 1, t: "link", q: true, min: 1000, u: "مشاهدة" },
+      { id: "ig_s", name: "حفظ (Saves)", cost: 15, t: "link", q: true, min: 100, u: "حفظ" },
+      { id: "ig_sh", name: "مشاركات", cost: 20, t: "link", q: true, min: 100, u: "مشاركة" },
+      { id: "ig_r", name: "ريتش وانطباعات", cost: 3, t: "link", q: true, min: 1000, u: "ريتش" },
+      { id: "ig_c", name: "تعليقات", cost: 250, t: "link", q: true, min: 10, u: "تعليق" },
+    ] },
+  facebook: { label: "Facebook", short: "Facebook", icon: "👍", color: "#1877f2", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
     services: [
-      { id: "ig_1", name: "ح حساب انستجرام", cost: 50 },
-      { id: "ig_2", name: "س حساب انستجرام", cost: 50 },
-    ]
-  },
-  ade : {
-    label: "طلب مخصوص  (قول طلبك)", short: "طلب مخصوص", icon: "✉️",
-    inputLabel: "بيانات الطلب", inputPlaceholder: "التفاصيل المطلوبة للخدمة",
-    services: [] // fully populated from admin config/services → gmail
-  }
+      { id: "fb_f", name: "متابعين صفحة فيسبوك", cost: 40, t: "link", q: true, min: 100, u: "متابع" },
+      { id: "fb_pl", name: "لايكات صفحة", cost: 40, t: "link", q: true, min: 100, u: "لايك" },
+      { id: "fb_l", name: "لايكات بوست", cost: 15, t: "link", q: true, min: 100, u: "لايك" },
+      { id: "fb_v", name: "مشاهدات فيديو", cost: 2, t: "link", q: true, min: 1000, u: "مشاهدة" },
+      { id: "fb_sh", name: "مشاركات", cost: 50, t: "link", q: true, min: 100, u: "مشاركة" },
+      { id: "fb_r", name: "ريتش", cost: 3, t: "link", q: true, min: 1000, u: "ريتش" },
+      { id: "fb_c", name: "تعليقات", cost: 250, t: "link", q: true, min: 10, u: "تعليق" },
+    ] },
+  youtube: { label: "YouTube", short: "YouTube", icon: "▶️", color: "#ff0033", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
+    services: [
+      { id: "yt_v", name: "مشاهدات", cost: 25, t: "link", q: true, min: 100, u: "مشاهدة" },
+      { id: "yt_l", name: "لايكات", cost: 20, t: "link", q: true, min: 100, u: "لايك" },
+      { id: "yt_s", name: "مشتركين", cost: 600, t: "link", q: true, min: 10, u: "مشترك" },
+      { id: "yt_sh", name: "مشاركات", cost: 20, t: "link", q: true, min: 100, u: "مشاركة" },
+      { id: "yt_c", name: "تعليقات", cost: 300, t: "link", q: true, min: 10, u: "تعليق" },
+    ] },
+  twitter: { label: "X / Twitter", short: "X / Twitter", icon: "𝕏", color: "#e7e9ea", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
+    services: [
+      { id: "tw_f", name: "متابعين", cost: 45, t: "link", q: true, min: 100, u: "متابع" },
+      { id: "tw_l", name: "لايكات", cost: 15, t: "link", q: true, min: 100, u: "لايك" },
+      { id: "tw_rt", name: "ريتويت", cost: 20, t: "link", q: true, min: 100, u: "ريتويت" },
+      { id: "tw_v", name: "مشاهدات", cost: 1, t: "link", q: true, min: 1000, u: "مشاهدة" },
+      { id: "tw_b", name: "حفظ (Bookmarks)", cost: 15, t: "link", q: true, min: 100, u: "حفظ" },
+      { id: "tw_r", name: "ريتش وظهور", cost: 2, t: "link", q: true, min: 1000, u: "ظهور" },
+    ] },
+  ade: { label: "طلب مخصوص  (قول طلبك)", short: "طلب مخصوص", icon: "✉️", color: "#a872ff", inputLabel: "بيانات الطلب", inputPlaceholder: "التفاصيل المطلوبة للخدمة", services: [] }
 };
 
 
@@ -721,7 +798,7 @@ function effectiveCatalog() {
     Object.entries(overrides)
       .filter(([k, v]) => v && v.custom && !k.startsWith("__"))
       .sort((a, b) => (a[1].created || 0) - (b[1].created || 0))
-      .forEach(([k, v]) => out[cat].services.push({ id: k, name: v.name, cost: v.cost }));
+      .forEach(([k, v]) => out[cat].services.push({ id: k, name: v.name, cost: v.cost, t: "text" }));
     if (cat === "gmail" && overrides.__list) {
       out[cat].services = overrides.__list;
     }
@@ -748,6 +825,7 @@ function renderCategoryTabs() {
   Object.keys(cat).forEach(key => {
     const btn = document.createElement("button");
     btn.className = "category-tab" + (key === activeCategory ? " active" : "");
+    btn.style.setProperty("--b", cat[key].color);
     btn.innerHTML = `<span class="ic">${cat[key].icon}</span><span>${cat[key].short || cat[key].label}</span>`;
     btn.onclick = () => { activeCategory = key; renderCategoryTabs(); renderServiceSection(); };
     tabs.appendChild(btn);
@@ -770,10 +848,11 @@ function renderServiceSection() {
   cat.services.forEach(svc => {
     const card = document.createElement("div");
     card.className = "glass service-card";
+    card.style.setProperty("--b", cat.color || "#22d3ee");
     card.innerHTML = `
+      <div class="sc-top"><span class="sc-ic">${cat.icon}</span><span class="price">⚡ ${svc.cost}${svc.q ? " <small>لكل ألف</small>" : ""}</span></div>
       <h3>${svc.name}</h3>
-      <span class="price">⚡ ${svc.cost} نقطة</span>
-      <p class="desc">القسم: ${cat.label}</p>
+      <p class="desc">${svc.q ? `من ${svc.min} ${svc.u}` : (cat.short || cat.label)}</p>
       <button class="btn btn-primary btn-block order-btn">إنشاء طلب</button>
     `;
     card.querySelector(".order-btn").onclick = () => openOrderModal(activeCategory, svc);
@@ -789,10 +868,20 @@ function openOrderModal(categoryKey, svc) {
   const cat = effectiveCatalog()[categoryKey];
   const backdrop = document.getElementById("order-modal-backdrop");
   document.getElementById("order-modal-title").textContent = svc.name;
-  document.getElementById("order-modal-cost").textContent = svc.cost;
-  document.getElementById("order-input-label").textContent = cat.inputLabel;
+  const qtyInput = document.getElementById("order-qty");
+  const costEl = document.getElementById("order-modal-cost");
+  document.getElementById("order-qty-field").classList.toggle("hidden", !svc.q);
+  const calcTotal = () => svc.q ? Math.ceil(svc.cost * (Math.floor(Number(qtyInput.value)) || 0) / 1000) : svc.cost;
+  if (svc.q) {
+    document.getElementById("order-qty-label").textContent = `عدد ${svc.u}`;
+    document.getElementById("order-qty-hint").textContent = `الحد الأدنى ${svc.min} — السعر ${svc.cost} نقطة لكل 1000`;
+    qtyInput.min = svc.min; qtyInput.value = String(svc.min);
+    qtyInput.oninput = () => { costEl.textContent = calcTotal(); };
+  }
+  costEl.textContent = calcTotal();
+  document.getElementById("order-input-label").textContent = svc.t === "phone" ? "رقم الواتساب المحظور (مع كود الدولة)" : cat.inputLabel;
   const input = document.getElementById("order-input");
-  input.placeholder = cat.inputPlaceholder;
+  input.placeholder = svc.t === "phone" ? "مثال: 201012345678" : cat.inputPlaceholder;
   input.value = "";
   document.getElementById("order-error").textContent = "";
   backdrop.classList.add("open");
@@ -801,15 +890,22 @@ function openOrderModal(categoryKey, svc) {
     const value = input.value.trim();
     const errEl = document.getElementById("order-error");
     if (!value) { errEl.textContent = "يرجى إدخال البيانات المطلوبة"; return; }
-    if ((categoryKey === "whatsapp" || categoryKey === "telegram") && !/^[0-9+\s]{6,20}$/.test(value) && !/^https?:\/\//i.test(value)) {
-      errEl.textContent = "صيغة الرقم غير صحيحة";
+    const kind = svc.t || "text";
+    if (kind === "phone" && !/^\+?[0-9\s]{6,20}$/.test(value)) {
+      errEl.textContent = "صيغة الرقم غير صحيحة (اكتبه مع كود الدولة)";
       return;
     }
-    if ((categoryKey === "tiktok" || categoryKey === "facebook" || categoryKey === "instagram") && !/^https?:\/\//i.test(value)) {
+    if (kind === "link" && !/^https?:\/\//i.test(value)) {
       errEl.textContent = "يرجى إدخال رابط صحيح (http/https)";
       return;
     }
-    if ((currentProfile?.points ?? 0) < svc.cost) {
+    let qty = 0, total = svc.cost;
+    if (svc.q) {
+      qty = Math.floor(Number(qtyInput.value));
+      if (!(qty >= svc.min) || qty > 1000000) { errEl.textContent = `الكمية من ${svc.min} إلى 1,000,000`; return; }
+      total = Math.ceil(svc.cost * qty / 1000);
+    }
+    if ((currentProfile?.points ?? 0) < total) {
       errEl.textContent = "رصيد النقاط غير كافٍ لإتمام هذا الطلب";
       return;
     }
@@ -826,9 +922,10 @@ function openOrderModal(categoryKey, svc) {
         username: currentProfile?.username || "—",
         category: categoryKey,
         serviceId: svc.id,
-        serviceName: svc.name,
+        serviceName: svc.q ? `${svc.name} × ${qty.toLocaleString("en-US")}` : svc.name,
         submittedValue: value,
-        cost: svc.cost,
+        cost: total,
+        ...(svc.q ? { quantity: qty } : {}),
         status: "pending",
         deducted: false,
         createdAt: serverTimestamp(),
