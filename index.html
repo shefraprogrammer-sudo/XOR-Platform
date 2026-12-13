@@ -802,6 +802,15 @@ function effectiveCatalog() {
     if (cat === "gmail" && overrides.__list) {
       out[cat].services = overrides.__list;
     }
+    // خدمات استطلاع الرأي: اجعلها تطلب العدد والرابط معاً مثل الخدمات الكمية.
+    out[cat].services.forEach(s => {
+      if (/استطلاع|poll|survey/i.test(`${s.id || ""} ${s.name || ""}`)) {
+        s.t = "link";
+        s.q = true;
+        s.min = Math.max(1, Number(s.min) || 1);
+        s.u = "استطلاع";
+      }
+    });
   }
   return out;
 }
@@ -879,9 +888,10 @@ function openOrderModal(categoryKey, svc) {
     qtyInput.oninput = () => { costEl.textContent = calcTotal(); };
   }
   costEl.textContent = calcTotal();
-  document.getElementById("order-input-label").textContent = svc.t === "phone" ? "رقم الواتساب المحظور (مع كود الدولة)" : cat.inputLabel;
+  const isPollService = /استطلاع|poll|survey/i.test(`${svc.id || ""} ${svc.name || ""}`);
+  document.getElementById("order-input-label").textContent = isPollService ? "رابط الاستطلاع" : (svc.t === "phone" ? "رقم الواتساب المحظور (مع كود الدولة)" : cat.inputLabel);
   const input = document.getElementById("order-input");
-  input.placeholder = svc.t === "phone" ? "مثال: 201012345678" : cat.inputPlaceholder;
+  input.placeholder = isPollService ? "الصق رابط الاستطلاع هنا" : (svc.t === "phone" ? "مثال: 201012345678" : cat.inputPlaceholder);
   input.value = "";
   document.getElementById("order-error").textContent = "";
   backdrop.classList.add("open");
