@@ -372,6 +372,22 @@ footer .mono{display:block; margin-top:.4em; opacity:.6;}
   .services-grid{grid-template-columns:repeat(2,1fr); gap:.5rem;}
   .service-card{padding:.6rem;}
 }
+
+/* ---- Chat ---- */
+.chat-fab{position:fixed; right:1rem; bottom:calc(1rem + env(safe-area-inset-bottom, 0px)); z-index:250; width:46px; height:46px; border-radius:50%;
+  border:1px solid var(--neon-green-dim); background:var(--panel); color:var(--text); font-size:1.2rem; cursor:pointer; box-shadow:0 0 18px -6px var(--neon-green);}
+.chat-fab .notif-count{top:-4px; left:-4px;}
+.chat-box{position:fixed; right:1rem; bottom:calc(4.2rem + env(safe-area-inset-bottom, 0px)); z-index:250; width:min(340px, calc(100vw - 2rem)); height:min(62vh, 430px);
+  display:flex; flex-direction:column; padding:0; overflow:hidden;}
+.chat-box.hidden{display:none;}
+.chat-head{display:flex; justify-content:space-between; align-items:center; padding:.6rem .8rem; border-bottom:1px solid var(--line); font-size:.88rem;}
+.chat-head button{background:none; border:none; color:var(--text-dim); font-size:1.3rem; cursor:pointer;}
+.chat-msgs{flex:1; overflow-y:auto; padding:.7rem; display:flex; flex-direction:column; gap:.4rem;}
+.cm{max-width:82%; padding:.4rem .7rem; border-radius:12px; font-size:.82rem; line-height:1.5; word-break:break-word; white-space:pre-wrap;}
+.cm.me{align-self:flex-start; background:rgba(57,255,136,.14);}
+.cm.admin{align-self:flex-end; background:var(--panel-2, #11161d); border:1px solid var(--line);}
+.chat-form{display:flex; gap:.4rem; padding:.55rem; border-top:1px solid var(--line);}
+.chat-form input{flex:1; min-width:0; padding:.55em .7em; border-radius:8px; background:var(--panel-2, #11161d); border:1px solid var(--line); color:var(--text); font-size:16px; outline:none;}
 </style>
 </head>
 <body>
@@ -422,8 +438,12 @@ footer .mono{display:block; margin-top:.4em; opacity:.6;}
   <!-- Services -->
   <section class="container section" id="services-section">
     <div class="section-title"><span class="bar"></span><h2>الخدمات</h2></div>
-    <div class="category-tabs" id="category-tabs"></div>
-    <div class="services-grid" id="services-grid"></div>
+    <div class="glass" id="login-gate" style="padding:1.6rem 1rem; text-align:center;">
+      <p style="margin-bottom:1rem;">🔒 سجّل دخول عشان تشوف الخدمات وتطلب</p>
+      <button class="btn btn-primary" onclick="document.getElementById('nav-login-btn').click()">تسجيل الدخول</button>
+    </div>
+    <div class="category-tabs hidden" id="category-tabs"></div>
+    <div class="services-grid hidden" id="services-grid"></div>
   </section>
 
   <!-- Profile -->
@@ -519,6 +539,13 @@ footer .mono{display:block; margin-top:.4em; opacity:.6;}
   </div>
 </div>
 
+<button class="chat-fab hidden" id="chat-fab" type="button" aria-label="دردشة">💬<i class="notif-count hidden" id="chat-badge">0</i></button>
+<div class="chat-box glass hidden" id="chat-box">
+  <div class="chat-head"><span>💬 تواصل مع الإدارة</span><button id="chat-close" type="button">×</button></div>
+  <div class="chat-msgs" id="chat-msgs"></div>
+  <form class="chat-form" id="chat-form"><input id="chat-input" maxlength="500" placeholder="اكتب رسالتك..." autocomplete="off"><button class="btn btn-primary btn-sm" type="submit">إرسال</button></form>
+</div>
+
 <div class="toast-stack" id="toast-stack"></div>
 
 <script type="module">
@@ -533,7 +560,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, onSnapshot, collection,
-  query, where, orderBy, serverTimestamp
+  query, where, orderBy, limit as qlimit, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 // NOTE: no Cloud Functions here on purpose — this build runs entirely on
 // the free Firebase "Spark" plan. Security is enforced by firestore.rules
@@ -979,6 +1006,11 @@ onAuthStateChanged(auth, (user) => {
   document.getElementById("logout-btn").classList.toggle("hidden", !user);
   document.getElementById("profile-section").classList.toggle("hidden", !user);
   document.getElementById("notif-bar").classList.toggle("hidden", !user);
+  // الخدمات تظهر بعد تسجيل الدخول فقط
+  document.getElementById("login-gate").classList.toggle("hidden", !!user);
+  document.getElementById("category-tabs").classList.toggle("hidden", !user);
+  document.getElementById("services-grid").classList.toggle("hidden", !user);
+  activeCategory = null; renderCategoryTabs(); renderServiceSection();
 
   adminNotes = []; orderNotes = []; toasted = new Set(); panelOpen = false;
   document.getElementById("notif-panel").classList.add("hidden");
@@ -1141,6 +1173,83 @@ document.getElementById("notif-toggle").onclick = () => {
   panelOpen = opening;
   panel.classList.toggle("hidden", !opening);
   renderNotifs();
+};
+
+// ------------------------------------------------------------
+// دردشة مع الإدارة  (chats/{uid}/messages)
+// ------------------------------------------------------------
+let chatUnsub = null, chatOpen = false, chatMsgs = [], chatFirst = true, chatErr = false;
+const chatSeenKey = () => "xor_chat_seen_" + (currentUser?.uid || "");
+const chatSeen = () => { try { return Number(localStorage.getItem(chatSeenKey())) || 0; } catch (e) { return 0; } };
+const chatSetSeen = v => { try { localStorage.setItem(chatSeenKey(), String(v)); } catch (e) {} };
+const mts = m => m.createdAt?.toMillis ? m.createdAt.toMillis() : Date.now();
+
+function renderChat() {
+  const box = document.getElementById("chat-msgs");
+  box.innerHTML = "";
+  if (chatErr) box.innerHTML = `<p class="muted" style="text-align:center;font-size:.8rem">الدردشة غير متاحة حالياً</p>`;
+  else if (!chatMsgs.length) box.innerHTML = `<p class="muted" style="text-align:center;font-size:.8rem">اكتب استفسارك وهنرد عليك هنا 👋</p>`;
+  chatMsgs.forEach(m => {
+    const d = document.createElement("div");
+    d.className = "cm " + (m.from === "admin" ? "admin" : "me");
+    d.textContent = m.text;
+    box.appendChild(d);
+  });
+  box.scrollTop = box.scrollHeight;
+  const seen = chatSeen();
+  const unread = chatMsgs.filter(m => m.from === "admin" && mts(m) > seen).length;
+  const badge = document.getElementById("chat-badge");
+  badge.textContent = unread;
+  badge.classList.toggle("hidden", !unread || chatOpen);
+  if (chatOpen && chatMsgs.length) chatSetSeen(Math.max(Date.now(), ...chatMsgs.map(mts)));
+}
+
+onAuthStateChanged(auth, user => {
+  if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+  chatMsgs = []; chatFirst = true; chatOpen = false; chatErr = false;
+  document.getElementById("chat-fab").classList.toggle("hidden", !user);
+  document.getElementById("chat-box").classList.add("hidden");
+  if (!user) return;
+  chatUnsub = onSnapshot(
+    query(collection(db, "chats", user.uid, "messages"), orderBy("createdAt", "desc"), qlimit(100)),
+    snap => {
+      chatErr = false;
+      if (!chatFirst && !chatOpen) snap.docChanges().forEach(c => {
+        if (c.type === "added" && c.doc.data().from === "admin") toast("💬 رسالة جديدة من الإدارة", "info");
+      });
+      chatFirst = false;
+      chatMsgs = snap.docs.map(d => ({ id: d.id, ...d.data() })).reverse();
+      renderChat();
+    },
+    () => { chatErr = true; renderChat(); }
+  );
+});
+
+document.getElementById("chat-fab").onclick = () => {
+  chatOpen = !chatOpen;
+  document.getElementById("chat-box").classList.toggle("hidden", !chatOpen);
+  renderChat();
+  if (chatOpen) document.getElementById("chat-input").focus();
+};
+document.getElementById("chat-close").onclick = () => {
+  chatOpen = false;
+  document.getElementById("chat-box").classList.add("hidden");
+  renderChat();
+};
+document.getElementById("chat-form").onsubmit = async e => {
+  e.preventDefault();
+  const input = document.getElementById("chat-input");
+  const text = input.value.trim().slice(0, 500);
+  if (!text || !currentUser) return;
+  input.value = "";
+  const uid = currentUser.uid;
+  try {
+    await setDoc(doc(db, "chats", uid), {
+      uid, username: currentProfile?.username || "—", lastText: text, lastFrom: "user",
+      lastAt: serverTimestamp(), adminUnread: true
+    }, { merge: true });
+    await setDoc(doc(collection(db, "chats", uid, "messages")), { from: "user", text, uid, createdAt: serverTimestamp() });
+  } catch (err) { toast("تعذر إرسال الرسالة", "error"); input.value = text; }
 };
 
 // ------------------------------------------------------------
