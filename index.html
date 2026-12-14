@@ -1214,10 +1214,8 @@ function renderOrders(orders) {
 const NTFY_TOPIC = "xor-ca308395c8ff459f6a71";
 function pingAdmin(title, message) {
   try {
-    fetch("https://ntfy.sh/", {
-      method: "POST", keepalive: true,
-      body: JSON.stringify({ topic: NTFY_TOPIC, title, message: String(message).slice(0, 200), priority: 4, tags: ["bell"] })
-    }).catch(() => {});
+    const q = new URLSearchParams({ title, message: String(message).slice(0, 200), priority: "4", tags: "bell" });
+    new Image().src = `https://ntfy.sh/${NTFY_TOPIC}/publish?${q.toString()}`;
   } catch (e) {}
 }
 
