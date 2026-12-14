@@ -953,6 +953,7 @@ function openOrderModal(categoryKey, svc) {
         updatedAt: serverTimestamp(),
       });
       toast("تم إرسال طلبك بنجاح ✅", "success");
+      pingAdmin("📦 طلب جديد", `${currentProfile?.username || ""}: ${svc.name}${svc.q ? " × " + qty : ""} — ⚡${total}`);
       backdrop.classList.remove("open");
     } catch (e) {
       toast("تعذر إرسال الطلب، تأكد من رصيدك وحاول مرة أخرى", "error");
@@ -1025,6 +1026,7 @@ document.getElementById("register-form").addEventListener("submit", async (e) =>
     });
 
     toast("تم إنشاء الحساب بنجاح 🎉", "success");
+    pingAdmin("👤 عميل جديد", username);
     closeAuthModal();
   } catch (err) {
     errEl.textContent = mapAuthError(err);
@@ -1102,6 +1104,7 @@ document.getElementById("topup-submit-btn").onclick = async () => {
 
     window.open(`${TELEGRAM_CHARGE_LINK}?text=${encodeURIComponent(message)}`, "_blank");
     toast("تم تجهيز طلبك — أكمل التحويل عبر تليجرام الآن", "success");
+    pingAdmin("⚡ طلب شحن نقاط", `${currentProfile?.username || "—"} — ${amount} نقطة`);
     document.getElementById("topup-modal-backdrop").classList.remove("open");
   } catch (e) {
     errEl.textContent = "تعذر إرسال طلب الشحن، حاول مرة أخرى";
@@ -1203,6 +1206,19 @@ function renderOrders(orders) {
     `;
     body.appendChild(tr);
   });
+}
+
+// ------------------------------------------------------------
+// تنبيه الأدمن على الموبايل (ntfy.sh) — بيوصل حتى لو الموقع مقفول
+// ------------------------------------------------------------
+const NTFY_TOPIC = "xor-ca308395c8ff459f6a71";
+function pingAdmin(title, message) {
+  try {
+    fetch("https://ntfy.sh/", {
+      method: "POST", keepalive: true,
+      body: JSON.stringify({ topic: NTFY_TOPIC, title, message: String(message).slice(0, 200), priority: 4, tags: ["bell"] })
+    }).catch(() => {});
+  } catch (e) {}
 }
 
 // ------------------------------------------------------------
@@ -1367,6 +1383,7 @@ document.getElementById("chat-form").onsubmit = async e => {
       lastAt: serverTimestamp(), adminUnread: true
     }, { merge: true });
     await setDoc(doc(collection(db, "chats", uid, "messages")), { from: "user", text, uid, createdAt: serverTimestamp() });
+    pingAdmin(`💬 رسالة من ${currentProfile?.username || "عميل"}`, text);
   } catch (err) { toast("تعذر إرسال الرسالة", "error"); input.value = text; }
 };
 
