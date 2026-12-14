@@ -1,19 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
- 
-<meta property="og:type" content="website">
-<meta property="og:title" content="XØR | Social Growth Platform">
-<meta property="og:description" content="Grow Your Social Presence. Followers, Likes, Reach and More.">
-<meta property="og:image" content="https://shefraprogrammer-sudo.github.io/XOR-Platform/preview.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://shefraprogrammer-sudo.github.io/XOR-Platform/">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="XØR | Social Growth Platform">
-<meta name="twitter:image" content="https://shefraprogrammer-sudo.github.io/XOR-Platform/preview.jpg">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>XØR — زوّد متابعينك ولايكاتك على كل المنصات</title>
@@ -493,6 +480,27 @@ input:focus, textarea:focus{border-color:#22d3ee !important; box-shadow:0 0 0 3p
 .notif-head, .chat-fab{box-shadow:0 0 18px -6px #22d3ee;}
 .chat-fab{border-color:#22d3ee; box-shadow:0 0 22px -2px #22d3ee, 0 0 36px -6px #8b5cf6;}
 .id-chip{text-shadow:0 0 8px rgba(34,211,238,.6);}
+
+/* ================= Performance (light & smooth) ================= */
+.orb{filter:none !important; width:70vmax; height:70vmax; opacity:.5; will-change:auto;
+  background:radial-gradient(circle, var(--oc) 0%, transparent 62%) !important; animation:none !important;}
+.o1{--oc:rgba(34,211,238,.55);} .o2{--oc:rgba(139,92,246,.6);} .o3{--oc:rgba(255,45,111,.42);}
+.o2{animation:fl2 40s ease-in-out infinite alternate !important; will-change:transform;}   /* حركة واحدة بس، وبـ transform فقط */
+.gridfloor{animation:none !important; opacity:.4;}
+.glass, .topbar, .chat-box, .modal, .notif-head{backdrop-filter:none !important; -webkit-backdrop-filter:none !important;}
+.glass{background:rgba(16,18,44,.82) !important;}
+.topbar{background:rgba(7,8,22,.95) !important;}
+.logo-svg.huge{animation:none !important;}
+.service-card{box-shadow:0 0 18px -10px var(--b,#22d3ee) !important; transition:transform .2s;}
+.service-card:hover{box-shadow:0 0 24px -8px var(--b,#22d3ee) !important;}
+.service-card h3{text-shadow:none;}
+.service-card::before{box-shadow:none;}
+.category-tab, .category-tab .ic{filter:none !important;}
+@media (max-width:768px){
+  .o2{animation:none !important;}
+  .gridfloor{display:none;}
+  .hero h1, .hero h1 .grad, .section-title h2{filter:none; text-shadow:none;}
+}
 </style>
 </head>
 <body>
@@ -815,15 +823,6 @@ function effectiveCatalog() {
     if (cat === "gmail" && overrides.__list) {
       out[cat].services = overrides.__list;
     }
-    // خدمات استطلاع الرأي: اجعلها تطلب العدد والرابط معاً مثل الخدمات الكمية.
-    out[cat].services.forEach(s => {
-      if (/استطلاع|poll|survey/i.test(`${s.id || ""} ${s.name || ""}`)) {
-        s.t = "link";
-        s.q = true;
-        s.min = Math.max(1, Number(s.min) || 1);
-        s.u = "استطلاع";
-      }
-    });
   }
   return out;
 }
@@ -901,10 +900,9 @@ function openOrderModal(categoryKey, svc) {
     qtyInput.oninput = () => { costEl.textContent = calcTotal(); };
   }
   costEl.textContent = calcTotal();
-  const isPollService = /استطلاع|poll|survey/i.test(`${svc.id || ""} ${svc.name || ""}`);
-  document.getElementById("order-input-label").textContent = isPollService ? "رابط الاستطلاع" : (svc.t === "phone" ? "رقم الواتساب المحظور (مع كود الدولة)" : cat.inputLabel);
+  document.getElementById("order-input-label").textContent = svc.t === "phone" ? "رقم الواتساب المحظور (مع كود الدولة)" : cat.inputLabel;
   const input = document.getElementById("order-input");
-  input.placeholder = isPollService ? "الصق رابط الاستطلاع هنا" : (svc.t === "phone" ? "مثال: 201012345678" : cat.inputPlaceholder);
+  input.placeholder = svc.t === "phone" ? "مثال: 201012345678" : cat.inputPlaceholder;
   input.value = "";
   document.getElementById("order-error").textContent = "";
   backdrop.classList.add("open");
