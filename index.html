@@ -501,6 +501,9 @@ input:focus, textarea:focus{border-color:#22d3ee !important; box-shadow:0 0 0 3p
   .gridfloor{display:none;}
   .hero h1, .hero h1 .grad, .section-title h2{filter:none; text-shadow:none;}
 }
+.cm .meta{display:flex; justify-content:flex-end; gap:.35rem; direction:ltr; font-size:.66rem; opacity:.65; margin-top:.1rem;}
+.cm .tick{letter-spacing:-.25em; padding-inline-end:.25em; font-weight:700;}
+.cm .tick.read{color:#34b7f1;}
 </style>
 </head>
 <body>
@@ -1314,6 +1317,34 @@ let chatUnsub = null, chatOpen = false, chatMsgs = [], chatFirst = true, chatErr
 const chatSeenKey = () => "xor_chat_seen_" + (currentUser?.uid || "");
 const chatSeen = () => { try { return Number(localStorage.getItem(chatSeenKey())) || 0; } catch (e) { return 0; } };
 const chatSetSeen = v => { try { localStorage.setItem(chatSeenKey(), String(v)); } catch (e) {} };
+let receipts = {}, receiptUnsub = null, ackGot = 0, ackRead = 0;
+const msOf = t => t?.toMillis ? t.toMillis() : 0;
+// وقت الرسالة + علامة الحالة (للرسائل اللي أنا بعتها بس)
+function msgMeta(m, mine, deliveredAt, readAt) {
+  const meta = document.createElement("span");
+  meta.className = "meta";
+  const t = m.createdAt?.toDate ? m.createdAt.toDate() : new Date();
+  meta.textContent = t.toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
+  if (mine) {
+    const at = msOf(m.createdAt), k = document.createElement("span");
+    const read = at && msOf(readAt) >= at, got = read || (at && msOf(deliveredAt) >= at);
+    k.className = "tick" + (read ? " read" : "");
+    k.textContent = m.pending ? "🕓" : got ? "✓✓" : "✓";
+    meta.appendChild(k);
+  }
+  return meta;
+}
+// استلام/مشاهدة رسائل الإدارة
+function markReceipts() {
+  if (!currentUser) return;
+  const at = Math.max(0, ...chatMsgs.filter(m => m.from === "admin").map(m => msOf(m.createdAt)));
+  const read = chatOpen && !document.hidden;
+  const data = {};
+  if (at > Math.max(ackGot, msOf(receipts.userDeliveredAt))) { data.userDeliveredAt = serverTimestamp(); ackGot = at; }
+  if (read && at > Math.max(ackRead, msOf(receipts.userReadAt))) { data.userReadAt = serverTimestamp(); data.userDeliveredAt = serverTimestamp(); ackRead = at; }
+  if (Object.keys(data).length) setDoc(doc(db, "chats", currentUser.uid), data, { merge: true }).catch(() => {});
+}
+document.addEventListener("visibilitychange", markReceipts);
 const mts = m => m.createdAt?.toMillis ? m.createdAt.toMillis() : Date.now();
 
 function renderChat() {
@@ -1325,9 +1356,11 @@ function renderChat() {
     const d = document.createElement("div");
     d.className = "cm " + (m.from === "admin" ? "admin" : "me");
     d.textContent = m.text;
+    d.appendChild(msgMeta(m, m.from !== "admin", receipts.adminDeliveredAt, receipts.adminReadAt));
     box.appendChild(d);
   });
   box.scrollTop = box.scrollHeight;
+  markReceipts();
   const seen = chatSeen();
   const unread = chatMsgs.filter(m => m.from === "admin" && mts(m) > seen).length;
   const badge = document.getElementById("chat-badge");
@@ -1338,19 +1371,23 @@ function renderChat() {
 
 onAuthStateChanged(auth, user => {
   if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+  if (receiptUnsub) { receiptUnsub(); receiptUnsub = null; }
+  receipts = {}; ackGot = 0; ackRead = 0;
   chatMsgs = []; chatFirst = true; chatOpen = false; chatErr = false;
   document.getElementById("chat-fab").classList.toggle("hidden", !user);
   document.getElementById("chat-box").classList.add("hidden");
   if (!user) return;
+  receiptUnsub = onSnapshot(doc(db, "chats", user.uid), s => { receipts = s.data() || {}; renderChat(); }, () => {});
   chatUnsub = onSnapshot(
     query(collection(db, "chats", user.uid, "messages"), orderBy("createdAt", "desc"), qlimit(100)),
+    { includeMetadataChanges: true },
     snap => {
       chatErr = false;
       if (!chatFirst && !chatOpen) snap.docChanges().forEach(c => {
         if (c.type === "added" && c.doc.data().from === "admin") toast("💬 رسالة جديدة من الإدارة", "info");
       });
       chatFirst = false;
-      chatMsgs = snap.docs.map(d => ({ id: d.id, ...d.data() })).reverse();
+      chatMsgs = snap.docs.map(d => ({ id: d.id, ...d.data(), pending: d.metadata.hasPendingWrites })).reverse();
       renderChat();
     },
     () => { chatErr = true; renderChat(); }
@@ -1376,11 +1413,11 @@ document.getElementById("chat-form").onsubmit = async e => {
   input.value = "";
   const uid = currentUser.uid;
   try {
+    await setDoc(doc(collection(db, "chats", uid, "messages")), { from: "user", text, uid, createdAt: serverTimestamp() });
     await setDoc(doc(db, "chats", uid), {
       uid, username: currentProfile?.username || "—", lastText: text, lastFrom: "user",
       lastAt: serverTimestamp(), adminUnread: true
     }, { merge: true });
-    await setDoc(doc(collection(db, "chats", uid, "messages")), { from: "user", text, uid, createdAt: serverTimestamp() });
     pingAdmin(`💬 رسالة من ${currentProfile?.username || "عميل"}`, text);
   } catch (err) { toast("تعذر إرسال الرسالة", "error"); input.value = text; }
 };
