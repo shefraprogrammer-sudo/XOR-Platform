@@ -504,6 +504,31 @@ input:focus, textarea:focus{border-color:#22d3ee !important; box-shadow:0 0 0 3p
 .cm .meta{display:flex; justify-content:flex-end; gap:.35rem; direction:ltr; font-size:.66rem; opacity:.65; margin-top:.1rem;}
 .cm .tick{letter-spacing:-.25em; padding-inline-end:.25em; font-weight:700;}
 .cm .tick.read{color:#34b7f1;}
+
+.tile-grid,#category-tabs.category-tabs{display:grid; grid-template-columns:1fr 1fr; gap:.7rem;}
+.tile,#category-tabs .category-tab{display:flex; flex-direction:row; align-items:center; justify-content:center; gap:.6rem; min-height:58px; padding:.7em; font:700 .95rem var(--sans); color:#fff; cursor:pointer; border-radius:16px; border:1px solid var(--b,#22d3ee) !important; background:linear-gradient(160deg,color-mix(in srgb,var(--b,#22d3ee) 30%,transparent),rgba(255,255,255,.03) 65%) !important; box-shadow:0 0 18px -5px var(--b,#22d3ee), inset 0 1px 0 rgba(255,255,255,.18) !important;}
+.tile:active,#category-tabs .category-tab:active{transform:scale(.97);}
+.tile.wide{grid-column:1/-1;}
+.brand-ic{width:26px; height:26px; flex:none; display:inline-block; background:var(--bg); -webkit-mask:var(--u) center/contain no-repeat; mask:var(--u) center/contain no-repeat;}
+.back-btn{margin-bottom:1rem;}
+.earn{padding:1.2rem; margin-bottom:1rem; text-align:center;}
+.earn input{width:100%; padding:.7em; margin:.6rem 0; border-radius:10px; border:1px solid var(--line); background:var(--panel-2); color:var(--text); font-size:16px; text-align:center;}
+.wheel-wrap{position:relative; width:250px; margin:.8rem auto;}
+.wheel-wrap::before{content:"▼"; position:absolute; top:-14px; left:50%; translate:-50%; z-index:2; color:#fff; text-shadow:0 0 10px #ff2d6f;}
+#wheel{width:250px; height:250px; border-radius:50%; position:relative; border:4px solid #22d3ee; box-shadow:0 0 30px -4px #22d3ee; transition:transform 4s cubic-bezier(.15,.8,.15,1);}
+#wheel span{position:absolute; inset:0; text-align:center; padding-top:22px; font-weight:800; color:#fff; text-shadow:0 0 8px #000;}
+
+/* محاذاة المربعات: اللوجو في نفس المكان في كل مربع والاسم في النص */
+.tile-grid,#category-tabs.category-tabs{grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr;}
+.tile,#category-tabs .category-tab{display:grid; grid-template-columns:28px minmax(0,1fr) 28px; align-items:center; gap:.35rem; width:100%; min-width:0; height:100%; min-height:62px; margin:0; padding:.55rem .6rem; font-size:clamp(.78rem,3.7vw,1rem); line-height:1.35; text-align:center;}
+.tile>:first-child,#category-tabs .category-tab>:first-child{grid-column:1; justify-self:center; font-size:1.35rem; line-height:1;}
+.tile>:nth-child(2),#category-tabs .category-tab>:nth-child(2){grid-column:2; overflow-wrap:anywhere;}
+.brand-ic{width:28px; height:28px;}
+@media (min-width:700px){.tile-grid,#category-tabs.category-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (min-width:1000px){#category-tabs.category-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}}
+#home-menu{padding-inline:16px;}
+.tile>:nth-child(2),#category-tabs .category-tab>:nth-child(2){overflow-wrap:normal;}
+@media (max-width:480px){.tile,#category-tabs .category-tab{grid-template-columns:26px minmax(0,1fr); gap:.3rem; padding:.5rem .45rem; font-size:clamp(.76rem,3.5vw,.95rem);} .brand-ic{width:26px; height:26px;}}
 </style>
 </head>
 <body>
@@ -530,7 +555,7 @@ input:focus, textarea:focus{border-color:#22d3ee !important; box-shadow:0 0 0 3p
       <span class="id-chip hidden" id="nav-points-pill" style="border:1px solid var(--neon-green-dim); padding:.3em .8em; border-radius:20px; color:var(--neon-green);"></span>
       <button class="btn btn-primary btn-sm hidden" id="nav-topup-btn">⚡ شحن نقاط</button>
       <button class="btn btn-ghost btn-sm" id="nav-login-btn">تسجيل الدخول</button>
-      <button class="btn btn-ghost btn-sm hidden" id="nav-profile-btn" onclick="document.getElementById('profile-section').scrollIntoView({behavior:'smooth'})">حسابي</button>
+      <button class="btn btn-ghost btn-sm hidden" id="nav-profile-btn" onclick="go('profile')">حسابي</button>
       <button class="btn btn-danger btn-sm hidden" id="logout-btn">خروج</button>
     </div>
   </header>
@@ -551,13 +576,32 @@ input:focus, textarea:focus{border-color:#22d3ee !important; box-shadow:0 0 0 3p
     <h1> <span class="grad">XØR</span> لتنمية حساباتك</h1>
     <p class="tagline">زوّد المتابعين واللايكات والمشاركات والحفظ والريتش على تيك توك وانستجرام وفيسبوك ويوتيوب وتليجرام وواتساب، وفك حظر رقمك — بنظام نقاط آمن من مكان واحد.</p>
     <div class="hero-cta">
-      <button class="btn btn-primary" onclick="document.getElementById('services-section').scrollIntoView({behavior:'smooth'})">تصفح الخدمات</button>
-      <button class="btn btn-ghost" id="hero-login-btn" onclick="document.getElementById('nav-login-btn').click()">إنشاء حساب</button>
+      <button class="btn btn-primary" onclick="go('services')">تصفح الخدمات</button>
+      <button class="btn btn-ghost hidden" id="hero-login-btn" onclick="document.getElementById('nav-login-btn').click()">إنشاء حساب</button>
     </div>
+  </section>
+
+  <nav class="container section tile-grid hidden" id="home-menu">
+    <button class="tile" style="--b:#22d3ee" onclick="go('services')"><span>🛍️</span><span>الخدمات</span></button>
+    <button class="tile" style="--b:#8b5cf6" onclick="go('orders')"><span>🔎</span><span>فحص الطلب</span></button>
+    <button class="tile" style="--b:#ff2d6f" onclick="go('topup')"><span>⚡</span><span>شحن النقاط</span></button>
+    <button class="tile" style="--b:#39ff88" onclick="go('earn')"><span>🎁</span><span>تجميع النقاط</span></button>
+    <button class="tile" style="--b:#1877f2" onclick="go('profile')"><span>👤</span><span>حسابي</span></button>
+    <button class="tile" style="--b:#f2a900" onclick="go('chat')"><span>💬</span><span>الدعم</span></button>
+  </nav>
+
+  <section class="container section hidden" id="earn-section">
+    <button class="btn btn-ghost btn-sm back-btn" onclick="go('home')">→ رجوع</button>
+    <div class="section-title"><span class="bar"></span><h2>تجميع النقاط</h2></div>
+    <div class="glass earn"><h3>🎡 عجلة الحظ</h3><div class="wheel-wrap"><div id="wheel"></div></div><button class="btn btn-primary btn-block" id="spin-btn">لف العجلة</button></div>
+    <div class="glass earn"><h3>🎁 الهدية اليومية</h3><button class="btn btn-primary btn-block" id="daily-btn">استلم 10 نقاط</button></div>
+    <div class="glass earn"><h3>🎟️ استخدام كود</h3><input id="code-input" placeholder="اكتب الكود" maxlength="12" autocomplete="off"><button class="btn btn-primary btn-block" id="code-btn">تفعيل الكود</button></div>
+    <div class="glass earn"><h3>👥 ادعُ صاحبك وخد 50 نقطة</h3><input id="ref-link" class="mono" readonly dir="ltr"><button class="btn btn-primary btn-block" id="ref-copy">نسخ رابط الدعوة</button></div>
   </section>
 
   <!-- Services -->
   <section class="container section" id="services-section">
+    <button class="btn btn-ghost btn-sm back-btn hidden" id="svc-back">→ رجوع</button>
     <div class="section-title"><span class="bar"></span><h2>الخدمات</h2></div>
     <div class="glass" id="login-gate" style="padding:1.6rem 1rem; text-align:center;">
       <p style="margin-bottom:1rem;">🔒 سجّل دخول عشان تشوف الخدمات وتطلب</p>
@@ -569,6 +613,7 @@ input:focus, textarea:focus{border-color:#22d3ee !important; box-shadow:0 0 0 3p
 
   <!-- Profile -->
   <section class="container section hidden" id="profile-section">
+    <button class="btn btn-ghost btn-sm back-btn" onclick="go('home')">→ رجوع</button>
     <div class="section-title"><span class="bar"></span><h2>حسابي</h2></div>
     <div style="display:grid; grid-template-columns:1fr 2fr; gap:1.2rem;" class="profile-grid">
       <div class="glass glow-border points-card">
@@ -589,7 +634,12 @@ input:focus, textarea:focus{border-color:#22d3ee !important; box-shadow:0 0 0 3p
       </div>
     </div>
 
-    <div class="section-title" style="margin-top:2rem;"><span class="bar"></span><h2>سجل الطلبات</h2></div>
+  </section>
+
+  <section class="container section hidden" id="orders-section">
+    <button class="btn btn-ghost btn-sm back-btn" onclick="go('home')">→ رجوع</button>
+    <input class="order-search" id="order-search" placeholder="دوّر برقم الطلب أو الرابط أو الـ ID" style="width:100%; padding:.7em; margin-bottom:.8rem; border-radius:10px; border:1px solid var(--neon-green-dim); background:var(--panel-2); color:var(--text); font-size:16px;">
+    <div class="section-title"><span class="bar"></span><h2>سجل الطلبات</h2></div>
     <div class="table-wrap glass">
       <table>
         <thead><tr><th>رقم الطلب</th><th>الخدمة</th><th>البيانات المُرسلة</th><th>النقاط</th><th>التاريخ</th><th>الحالة</th></tr></thead>
@@ -686,7 +736,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, onSnapshot, collection,
-  query, where, orderBy, limit as qlimit, serverTimestamp
+  query, where, orderBy, limit as qlimit, serverTimestamp,
+  updateDoc, increment, arrayUnion, writeBatch
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 // NOTE: no Cloud Functions here on purpose — this build runs entirely on
 // the free Firebase "Spark" plan. Security is enforced by firestore.rules
@@ -802,6 +853,26 @@ const CATALOG = {
       { id: "tw_b", name: "حفظ (Bookmarks)", cost: 15, t: "link", q: true, min: 100, u: "حفظ" },
       { id: "tw_r", name: "ريتش وظهور", cost: 2, t: "link", q: true, min: 1000, u: "ظهور" },
     ] },
+  threads: { label: "Threads", short: "ثريدز", icon: "⭐", color: "#ffffff", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
+    services: [{ id: "threads_f", name: "متابعين ثريدز", cost: 0, t: "link", q: true, min: 100, u: "متابع" }] },
+  snapchat: { label: "Snapchat", short: "سناب شات", icon: "⭐", color: "#fffc00", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
+    services: [{ id: "snapchat_f", name: "متابعين سناب شات", cost: 0, t: "link", q: true, min: 100, u: "متابع" }] },
+  twitch: { label: "Twitch", short: "تويتش", icon: "⭐", color: "#9146ff", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
+    services: [{ id: "twitch_f", name: "متابعين تويتش", cost: 0, t: "link", q: true, min: 100, u: "متابع" }] },
+  kick: { label: "Kick", short: "كيك", icon: "⭐", color: "#53fc19", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
+    services: [{ id: "kick_f", name: "متابعين كيك", cost: 0, t: "link", q: true, min: 100, u: "متابع" }] },
+  kwai: { label: "Kwai", short: "كواي", icon: "⭐", color: "#ff7a00", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
+    services: [{ id: "kwai_f", name: "متابعين كواي", cost: 0, t: "link", q: true, min: 100, u: "متابع" }] },
+  spotify: { label: "Spotify", short: "سبوتيفاي", icon: "⭐", color: "#1db954", inputLabel: "رابط الحساب أو المنشور", inputPlaceholder: "https://...",
+    services: [{ id: "spotify_f", name: "متابعين سبوتيفاي", cost: 0, t: "link", q: true, min: 100, u: "متابع" }] },
+  pubg: { label: "شدات ببجي", short: "ببجي", icon: "🔫", color: "#f2a900", itemType: "id", inputLabel: "الـ ID بتاعك في اللعبة", inputPlaceholder: "مثال: 5123456789",
+    services: [
+      { id: "pubg_uc", name: "شحن شدات ببجي", cost: 0, t: "id", q: true, min: 60, u: "شدة" },
+    ] },
+  freefire: { label: "جواهر فري فاير", short: "فري فاير", icon: "💎", color: "#ff7a1a", itemType: "id", inputLabel: "الـ ID بتاعك في اللعبة", inputPlaceholder: "مثال: 5123456789",
+    services: [
+      { id: "ff_gems", name: "شحن جواهر فري فاير", cost: 0, t: "id", q: true, min: 100, u: "جوهرة" },
+    ] },
   ade: { label: "طلب مخصوص  (قول طلبك)", short: "طلب مخصوص", icon: "✉️", color: "#a872ff", inputLabel: "بيانات الطلب", inputPlaceholder: "التفاصيل المطلوبة للخدمة", services: [] }
 };
 
@@ -810,7 +881,19 @@ let liveConfigOverrides = {}; // from config/services doc
 
 function effectiveCatalog() {
   const out = JSON.parse(JSON.stringify(CATALOG));
-  for (const cat of Object.keys(out)) {
+  // خانات أضافها الأدمن (قبل "طلب مخصوص")
+  const { ade, ...rest } = out;
+  Object.entries(liveConfigOverrides)
+    .filter(([k, v]) => v && v.__meta && !out[k])
+    .sort((a, b) => a[1].__meta.created - b[1].__meta.created)
+    .forEach(([k, v]) => {
+      const m = v.__meta;
+      rest[k] = { label: m.label, short: m.label, icon: m.icon, color: m.color, itemType: m.kind,
+        inputLabel: m.inputLabel, inputPlaceholder: "", services: [] };
+    });
+  const all = { ...rest, ade };
+  for (const cat of Object.keys(all)) {
+    const out = all;
     const overrides = liveConfigOverrides[cat] || {};
     out[cat].services.forEach(s => {
       if (overrides[s.id]) {
@@ -822,12 +905,15 @@ function effectiveCatalog() {
     Object.entries(overrides)
       .filter(([k, v]) => v && v.custom && !k.startsWith("__"))
       .sort((a, b) => (a[1].created || 0) - (b[1].created || 0))
-      .forEach(([k, v]) => out[cat].services.push({ id: k, name: v.name, cost: v.cost, t: "text" }));
+      .forEach(([k, v]) => out[cat].services.push({ id: k, name: v.name, cost: v.cost, t: out[cat].itemType || "text",
+        ...(v.q ? { q: true, min: v.min || 1, u: "القطع" } : {}) }));
     if (cat === "gmail" && overrides.__list) {
       out[cat].services = overrides.__list;
     }
+    // الخدمة اللي لسه ملهاش سعر متظهرش للعميل
+    out[cat].services = out[cat].services.filter(s => s.cost > 0);
   }
-  return out;
+  return all;
 }
 
 function listenConfig() {
@@ -850,7 +936,7 @@ function renderCategoryTabs() {
     const btn = document.createElement("button");
     btn.className = "category-tab" + (key === activeCategory ? " active" : "");
     btn.style.setProperty("--b", cat[key].color);
-    btn.innerHTML = `<span class="ic">${cat[key].icon}</span><span>${cat[key].short || cat[key].label}</span>`;
+    btn.innerHTML = `${brandIcon(key, cat[key].icon)}<span>${cat[key].short || cat[key].label}</span>`;
     btn.onclick = () => { activeCategory = key; renderCategoryTabs(); renderServiceSection(); };
     tabs.appendChild(btn);
   });
@@ -860,11 +946,15 @@ function renderServiceSection() {
   renderCategoryTabs();
   const grid = document.getElementById("services-grid");
   grid.innerHTML = "";
+  document.getElementById("category-tabs").style.display = activeCategory ? "none" : "";
+  document.getElementById("svc-back").classList.toggle("hidden", !currentUser);
   if (!activeCategory) {
+    return;
     grid.innerHTML = `<div class="pick-hint">👆 اختار القسم اللي محتاجه عشان تشوف الخدمات</div>`;
     return;
   }
   const cat = effectiveCatalog()[activeCategory];
+  if (!cat) { activeCategory = null; renderServiceSection(); return; }
   if (!cat.services.length) {
     grid.innerHTML = `<p class="muted">لا توجد خدمات متاحة حالياً في هذا القسم.</p>`;
     return;
@@ -874,7 +964,7 @@ function renderServiceSection() {
     card.className = "glass service-card";
     card.style.setProperty("--b", cat.color || "#22d3ee");
     card.innerHTML = `
-      <div class="sc-top"><span class="sc-ic">${cat.icon}</span><span class="price">⚡ ${svc.cost}${svc.q ? " <small>لكل ألف</small>" : ""}</span></div>
+      <div class="sc-top"><span class="sc-ic">${brandIcon(activeCategory, cat.icon)}</span><span class="price">⚡ ${svc.cost}${svc.q ? " <small>لكل ألف</small>" : ""}</span></div>
       <h3>${svc.name}</h3>
       <p class="desc">${svc.q ? `من ${svc.min} ${svc.u}` : (cat.short || cat.label)}</p>
       <button class="btn btn-primary btn-block order-btn">إنشاء طلب</button>
@@ -921,6 +1011,10 @@ function openOrderModal(categoryKey, svc) {
     }
     if (kind === "link" && !/^https?:\/\//i.test(value)) {
       errEl.textContent = "يرجى إدخال رابط صحيح (http/https)";
+      return;
+    }
+    if (kind === "id" && !/^[0-9]{5,20}$/.test(value)) {
+      errEl.textContent = "الـ ID لازم يكون أرقام بس";
       return;
     }
     let qty = 0, total = svc.cost;
@@ -1030,6 +1124,11 @@ document.getElementById("register-form").addEventListener("submit", async (e) =>
 
     toast("تم إنشاء الحساب بنجاح 🎉", "success");
     pingAdmin("👤 عميل جديد", username);
+    try {
+      const inviter = localStorage.getItem("xor_ref");
+      if (inviter && inviter !== uid) await setDoc(doc(db, "referrals", uid), { inviter, claimed: false, createdAt: serverTimestamp() });
+      localStorage.removeItem("xor_ref");
+    } catch (e) {}
     closeAuthModal();
   } catch (err) {
     errEl.textContent = mapAuthError(err);
@@ -1135,6 +1234,8 @@ onAuthStateChanged(auth, (user) => {
   document.getElementById("category-tabs").classList.toggle("hidden", !user);
   document.getElementById("services-grid").classList.toggle("hidden", !user);
   activeCategory = null; renderCategoryTabs(); renderServiceSection();
+  go("home");
+  claimReferrals(user);
 
   adminNotes = []; orderNotes = []; toasted = new Set(); panelOpen = false;
   document.getElementById("notif-panel").classList.add("hidden");
@@ -1152,6 +1253,7 @@ onAuthStateChanged(auth, (user) => {
     adminNotes = currentProfile?.notifications || [];
     renderProfile();
     renderNotifs();
+    renderEarn();
   });
 
   ordersUnsub = onSnapshot(
@@ -1421,6 +1523,115 @@ document.getElementById("chat-form").onsubmit = async e => {
     pingAdmin(`💬 رسالة من ${currentProfile?.username || "عميل"}`, text);
   } catch (err) { toast("تعذر إرسال الرسالة", "error"); input.value = text; }
 };
+
+// ------------------------------------------------------------
+// القائمة والأقسام
+// ------------------------------------------------------------
+const BRANDS = { whatsapp: ["whatsapp", "#25d366"], telegram: ["telegram", "#26a5e4"], tiktok: ["tiktok", "#fff"],
+  instagram: ["instagram", "linear-gradient(45deg,#fd5,#ff543e 45%,#c837ab 75%,#5b4ff0)"], facebook: ["facebook", "#1877f2"],
+  youtube: ["youtube", "#ff0000"], twitter: ["x", "#fff"], threads: ["threads", "#fff"], snapchat: ["snapchat", "#fffc00"],
+  twitch: ["twitch", "#9146ff"], kick: ["kick", "#53fc19"], kwai: ["kuaishou", "#ff7a00"], spotify: ["spotify", "#1db954"], pubg: ["pubg", "#f2a900"] };
+function brandIcon(key, fallback) {
+  const b = BRANDS[key];
+  return b ? `<i class="brand-ic" style="--u:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/${b[0]}.svg);--bg:${b[1]}"></i>`
+           : `<span class="ic">${fallback}</span>`;
+}
+const $ = id => document.getElementById(id);
+function go(view) {
+  if (view === "topup") return openTopupModal();
+  if (view === "chat") return $("chat-fab").click();
+  const user = !!currentUser;
+  if (!user) view = "home";
+  $("home-menu").classList.toggle("hidden", !user || view !== "home");
+  document.querySelector(".hero").classList.toggle("hidden", view !== "home");
+  $("services-section").classList.toggle("hidden", user && view !== "services");
+  ["orders", "earn", "profile"].forEach(v => $(`${v}-section`).classList.toggle("hidden", view !== v));
+  if (view === "services") { activeCategory = null; renderServiceSection(); }
+  window.scrollTo(0, 0);
+}
+window.go = go;
+$("svc-back").onclick = () => { if (activeCategory) { activeCategory = null; renderServiceSection(); } else go("home"); };
+$("order-search").oninput = e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("#orders-body tr").forEach(tr => tr.style.display = tr.textContent.toLowerCase().includes(q) ? "" : "none");
+};
+
+// ------------------------------------------------------------
+// تجميع النقاط (القيم دي لازم تطابق firestore.rules)
+// ------------------------------------------------------------
+const WHEEL = [35, 12, 35, 35, 12, 35, 12, 35];
+$("wheel").style.background = `conic-gradient(${WHEEL.map((v, i) => `${v === 35 ? (i % 2 ? "#8b5cf6" : "#ff2d6f") : "#0891b2"} ${i * 45}deg ${(i + 1) * 45}deg`).join(",")})`;
+$("wheel").innerHTML = WHEEL.map((v, i) => `<span style="transform:rotate(${i * 45 + 22.5}deg)">${v}</span>`).join("");
+const DAY = 864e5;
+function waitLeft(field) {
+  if (!currentProfile || !(field in currentProfile)) return 0;
+  const t = currentProfile[field];
+  return Math.max(0, (t?.toMillis ? t.toMillis() : Date.now()) + DAY - Date.now());
+}
+const hm = ms => `${Math.floor(ms / 36e5)} ساعة و ${Math.ceil(ms % 36e5 / 6e4) % 60} دقيقة`;
+let spinning = false, turns = 0;
+function renderEarn() {
+  if (!currentUser) return;
+  const s = waitLeft("lastSpin"), d = waitLeft("lastDaily");
+  $("spin-btn").disabled = spinning || !!s;
+  $("spin-btn").textContent = s ? `ارجع بعد ${hm(s)}` : "لف العجلة";
+  $("daily-btn").disabled = !!d;
+  $("daily-btn").textContent = d ? `ارجع بعد ${hm(d)}` : "استلم 10 نقاط";
+  const online = location.protocol.startsWith("http");
+  $("ref-link").value = online ? `${location.origin}${location.pathname}?ref=${currentUser.uid}` : "الرابط هيشتغل بعد رفع الموقع على الإنترنت";
+  $("ref-copy").disabled = !online;
+}
+setInterval(renderEarn, 30000);
+const reward = (points, extra) => updateDoc(doc(db, "users", currentUser.uid), { points: increment(points), ...extra });
+$("spin-btn").onclick = async () => {
+  if (spinning || waitLeft("lastSpin")) return;
+  const i = Math.floor(Math.random() * WHEEL.length);
+  spinning = true; $("spin-btn").disabled = true;
+  try {
+    await reward(WHEEL[i], { lastSpin: serverTimestamp() });
+    turns += 6;
+    $("wheel").style.transform = `rotate(${turns * 360 - (i * 45 + 22.5)}deg)`;
+    setTimeout(() => { spinning = false; toast(`🎉 كسبت ${WHEEL[i]} نقطة`, "success"); renderEarn(); }, 4100);
+  } catch (e) { spinning = false; toast("تعذر لف العجلة، حاول تاني", "error"); renderEarn(); }
+};
+$("daily-btn").onclick = async () => {
+  $("daily-btn").disabled = true;
+  try { await reward(10, { lastDaily: serverTimestamp() }); toast("🎁 استلمت 10 نقاط", "success"); }
+  catch (e) { toast("تعذر استلام الهدية", "error"); renderEarn(); }
+};
+$("code-btn").onclick = async () => {
+  const code = $("code-input").value.trim().toUpperCase();
+  if (!code) return;
+  if (currentProfile?.usedCodes?.includes(code)) { toast("أنت استخدمت الكود ده قبل كده", "error"); return; }
+  try { await reward(30, { usedCodes: arrayUnion(code) }); $("code-input").value = ""; toast("✅ اتضافلك 30 نقطة", "success"); }
+  catch (e) { toast("الكود غير صحيح", "error"); }
+};
+$("ref-copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("ref-link").value); toast("تم نسخ الرابط 📋", "success"); }
+  catch (e) { $("ref-link").select(); }
+};
+// لو حد دخل من رابط دعوة نحفظ صاحب الدعوة لحد ما يسجل
+try {
+  const r = new URLSearchParams(location.search).get("ref");
+  if (r && /^[A-Za-z0-9]{10,128}$/.test(r)) localStorage.setItem("xor_ref", r);
+} catch (e) {}
+let refUnsub = null;
+function claimReferrals(user) {
+  refUnsub?.(); refUnsub = null;
+  if (!user) return;
+  let busy = false;
+  refUnsub = onSnapshot(query(collection(db, "referrals"), where("inviter", "==", user.uid), where("claimed", "==", false)), async snap => {
+    if (busy || snap.empty) return;
+    busy = true;
+    for (const r of snap.docs) {
+      const batch = writeBatch(db);
+      batch.update(r.ref, { claimed: true });
+      batch.update(doc(db, "users", user.uid), { points: increment(50), lastRef: r.id });
+      try { await batch.commit(); toast("👥 صاحبك سجل، وخدت 50 نقطة", "success"); } catch (e) {}
+    }
+    busy = false;
+  }, () => {});
+}
 
 // ------------------------------------------------------------
 // Init
